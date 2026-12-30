@@ -1,0 +1,45 @@
+---
+// งานอดิเรก: ช่วงสั้น ต้องเบากว่าผลงานและรางวัลเสมอ
+import T from './T.astro';
+const m = (s: string) => `/media/v2/${s}.webp`;
+const sides = ['ศาลเจ้าจิ๋วเสาแดง ด้านหน้า', 'ศาลเจ้าจิ๋ว มองเฉียงจากด้านขวา', 'ด้านหลังศาลเจ้า มีตัวกลมขนปุยวาดอยู่มุมผนัง', 'ศาลเจ้าจิ๋ว มองเฉียงจากด้านซ้าย'];
+const small = [
+  ['hb-set', 1200, 1050, ['บ้านนก ชิงช้า ขาตั้งวาดรูป', 'Birdhouse, swing, easel']],
+  ['hb-mail', 800, 1184, ['ตู้จดหมายซานตา', "Santa's mailbox"]],
+  ['hb-sword', 900, 634, ['ดาบจากใบมีดคัตเตอร์', 'A sword from a cutter blade']],
+] as any[];
+const folds = [['hb-dog', 970, ['กดคลี่ดู หมาตัวเท่าฝ่ามือ', 'Press to unfold: a palm-sized dog'], '#d9913a'], ['hb-deer', 966, ['กดคลี่ดู กวางกับซานตา', 'Press to unfold: a reindeer and Santa'], '#8c2a2a']] as any[];
+---
+<section class="hb" id="hobby">
+  <div class="hb__in">
+    <div class="hb__say">
+      <div class="flip" id="flip" aria-hidden="true"><i></i><i></i></div>
+      <div>
+      <h2><T t={['ยามว่าง', 'Off hours']} /></h2>
+      <p><T t={['ทำโมเดลจิ๋วกับพับกระดาษ', 'I build miniatures and fold paper.']} /></p>
+      </div>
+    </div>
+    <div class="spin" id="spin">
+      <div class="spin__v">{sides.map((alt, n) => <img src={m(`hb-turn-${n}`)} width="1000" height="1060" alt={alt} class:list={[n === 0 && 'is-on']} loading="lazy" draggable="false" />)}</div>
+      <div class="spin__c">
+        <button type="button" data-turn="-1" aria-label="หมุนไปทางซ้าย">←</button>
+        <p><T t={['มีใครแอบอยู่ข้างหลังด้วย', 'Someone is hiding at the back']} /></p>
+        <button type="button" data-auto aria-pressed="false" aria-label="หยุดหมุน"></button>
+        <button type="button" data-turn="1" aria-label="หมุนไปทางขวา">→</button>
+      </div>
+    </div>
+    <figure class="roomf">
+      <div class="room" id="room"><img src={m('hb-room')} width="2000" height="1340" alt="ห้องนอนจิ๋ว มีเตียงสองชั้น ตู้เสื้อผ้า โต๊ะ เก้าอี้พับ และชั้นหนังสือ" loading="lazy" draggable="false" /><i class="room__lens" aria-hidden="true"></i></div>
+      <figcaption><T t={['ห้องนอนจิ๋ว บนชั้นมีหนังสือด้วยนะ', 'A tiny bedroom, with books on the shelf']} /></figcaption>
+    </figure>
+    <div class="tiny">
+      <figure class="tiny__mall"><button type="button" data-zoomsrc={m('hb-mall')} aria-label="ดูโมเดลห้างเต็มจอ"><img src={m('hb-tower')} width="1200" height="770" alt="โมเดลห้าง Market Village สุวรรณภูมิ ป้ายเขียนมือ" loading="lazy" /></button><figcaption><T t={['ห้าง Market Village สุวรรณภูมิ กดดูทั้งหลัง', 'Market Village Suvarnabhumi. Press for the whole mall.']} /></figcaption></figure>
+      {folds.map(([s, h, c, col]) => (
+        <button type="button" class="fold" aria-expanded="false" style={`--fc:${col}`} aria-label={`${c[0]}`}>
+          <span class="fold__in"><img src={m(s)} width="1200" height={h} alt={c[0]} loading="lazy" /><i></i><i></i><i></i><i></i></span><span class="fold__c"><T t={c} /></span>
+        </button>
+      ))}
+      {small.map(([s, w, h, c]) => <figure><button type="button" data-zoomsrc={m(s)} aria-label={c[0]}><img src={m(s)} width={w} height={h} alt={c[0]} loading="lazy" /></button><figcaption><T t={c} /></figcaption></figure>)}
+    </div>
+  </div>
+</section>

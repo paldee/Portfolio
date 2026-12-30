@@ -1,0 +1,5 @@
+---
+interface Props { t: [string, string] }
+const { t } = Astro.props;
+---
+<span class="lang-th">{t[0]}</span><span class="lang-en">{t[1]}</span>

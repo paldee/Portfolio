@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroLampData from '../components/HeroLampData.astro';
+import About from '../components/About.astro';
+import Work from '../components/Work.astro';
+import Posters from '../components/Posters.astro';
+import Teach from '../components/Teach.astro';
+import Hobby from '../components/Hobby.astro';
+import Finale from '../components/Finale.astro';
+import T from '../components/T.astro';
+import '../styles/work.css';
+import '../styles/plays.css';
+import '../styles/scenes.css';
+import '../styles/jazz.css';
+const stops = [['also', ['ตั๋วที่เก็บไว้', 'Ticket stubs']], ['people', ['น้อง 38 คน', 'The 38']], ['certs', ['เกียรติบัตร', 'Certificates']], ['hobby', ['ยามว่าง', 'Off hours']], ['me', ['มิวสิค', 'Music']], ['contact', ['จดหมาย', 'The letter']]] as any[];
+---
+<Layout title="Paradee Pimolekaksorn — Data Engineering Portfolio">
+  <main>
+    <HeroLampData />
+    <Work />
+    <Posters />
+    <Teach />
+    <Hobby />
+    <About />
+    <Finale />
+  </main>
+  <a class="skipd" id="skipd" href="#also" inert><span class="skipd__d" aria-hidden="true"></span><span class="skipd__t"><small><T t={['ข้ามไปที่', 'Skip to']} /></small>{stops.map(([id, l]: any) => <b data-stop={id} hidden><T t={l} /></b>)}</span></a>
+  <script>
+    import { initHero } from '../scripts/hero';
+    import { initWork } from '../scripts/work';
+    import { initScenes } from '../scripts/scenes';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+    initHero(); initWork(); initScenes();
+    document.fonts.ready.then(() => ScrollTrigger.refresh());
+    addEventListener('load', () => ScrollTrigger.refresh());
+  </script>
+</Layout>

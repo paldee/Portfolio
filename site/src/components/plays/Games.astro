@@ -1,0 +1,13 @@
+---
+import T from '../T.astro';
+const C = [['XOne', 'Xbox One'], ['PS4', 'PS4'], ['3DS', '3DS'], ['PC', 'PC'], ['PSV', 'PS Vita']];
+---
+<section class="play duel" data-play="duel">
+  <div class="play__say"><h4><T t={['เลือก 2 เครื่องมาชนกัน', 'Pick two consoles to face off']} /></h4><p><T t={['1 จุดคือ 1 เกม ยิ่งขวายิ่งขายดีในอเมริกาเหนือ ทั้งหมด 2,431 เกม', 'One dot is one game. Further right means more sales in North America. 2,431 games in all.']} /></p></div>
+  <div class="duel__c"><div class="duel__b" role="group">{C.map(([k, n], i) => <button type="button" data-c={k} aria-pressed={i < 2 ? 'true' : 'false'}>{n}</button>)}</div><canvas role="img" aria-label="ยอดขายของแต่ละเกมแยกตามเครื่อง"></canvas></div>
+  <div class="duel__v" aria-live="polite"><p data-v></p><div class="ci"><i class="ci__z"></i><i class="ci__l" data-l></i><i class="ci__m" data-m></i></div><small><T t={['เส้นคือช่วงที่ผลต่างจริงน่าจะอยู่ (95%) ถ้าทับเส้นกลางแปลว่ายังบอกไม่ได้ว่าต่างกัน', 'The bar is where the true difference probably sits (95%). If it touches the centre line, we cannot say they differ.']} /></small></div>
+</section>
+<section class="play split">
+  <figure><button type="button" data-zoomsrc="/media/v2/game-sales-1.webp"><img src="/media/v2/game-sales-1.webp" alt="กราฟช่วงความเชื่อมั่น 95% ครบ 10 คู่" loading="lazy" /></button></figure>
+  <div><h4><T t={['คิดซ้ำ 3 ทาง ให้แน่ใจ', 'Worked out three ways']} /></h4><p><T t={['คำนวณมือ ใช้ R แล้วใช้ SPSS อีกรอบ ได้คำตอบเดียวกันว่าเครื่องเกมมีผลกับยอดขาย (F = 34.54, p < .001)', 'By hand, in R, then in SPSS. All three agree that the console matters (F = 34.54, p < .001).']} /></p><p><T t={['จุดที่ยังไม่ควรเชื่อหมดคือ PC ชุดข้อมูลนี้นับยอดดิจิทัลได้ไม่ครบ คนซื้อผ่าน Steam เลยอาจหายไปเยอะ', 'Be careful with PC. The dataset undercounts digital sales, so a lot of Steam buyers may be missing.']} /></p></div>
+</section>

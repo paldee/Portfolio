@@ -1,0 +1,24 @@
+---
+// กรุงเทพ ไป กัวลาลัมเปอร์ แบบปกแผ่นแจ๊ส: หน้าต่างเครื่องบิน แผ่นเสียงแทนพระอาทิตย์ เมฆกระดาษตัด ทีมเป็นภาพพิมพ์ลายจุด (fly() ใน scenes.ts)
+import T from './T.astro';
+import '../styles/fly.css';
+const clouds = [[2, 40, 20, 1.5], [30, 74, 30, 2.6], [62, 36, 15, 1.1], [80, 54, 24, 2], [108, 82, 34, 3], [124, 44, 18, 1.4], [150, 64, 28, 2.3]];
+const A = [['ก', 'รุ', 'ง', 'เท', 'พ'], [...'Bangkok']], B = [['กั', 'ว', 'ลา', 'ลั', 'ม', 'เป', 'อร์'], [...'Kuala', '\u00a0', ...'Lumpur']];
+---
+<div class="fly" id="fly">
+  <div class="fly__pin">
+    <div class="fly__sun" aria-hidden="true"><i></i></div>
+    {clouds.map(([x, y, w, s]) => <svg class="fly__c" viewBox="0 0 200 66" aria-hidden="true" data-s={s} style={`left:${x}%;top:${y}%;width:${w}vw`}><rect x="46" y="0" width="96" height="18" rx="9" /><rect x="0" y="24" width="168" height="18" rx="9" /><rect x="70" y="48" width="130" height="18" rx="9" /></svg>)}
+    <p class="fly__w fly__w--a" aria-hidden="true"><span class="lang-th">{A[0].map((l) => <b>{l}</b>)}</span><span class="lang-en">{A[1].map((l) => <b>{l}</b>)}</span></p>
+    <h3 class="fly__w fly__w--b" aria-label="กัวลาลัมเปอร์ / Kuala Lumpur"><span class="lang-th" aria-hidden="true">{B[0].map((l) => <b>{l}</b>)}</span><span class="lang-en" aria-hidden="true">{B[1].map((l) => <b>{l}</b>)}</span></h3>
+    <button type="button" class="fly__team" data-zoomsrc="/media/v2/kl-2026.webp" aria-label="ดูรูปถ่ายจริงของทีมที่กัวลาลัมเปอร์"><img src="/media/v2/kl-print.webp" width="1711" height="1486" alt="ภาพพิมพ์ลายจุดของทีมสามคนใส่สูทห้อยป้ายชื่อที่กัวลาลัมเปอร์" loading="lazy" /></button>
+    <div class="fly__side">
+      <p class="fly__h"><T t={['ถึงแล้ว', 'Landed']} /></p>
+      <p><T t={['28 เมษายน 2026', '28 April 2026']} /></p>
+      <figure><button type="button" data-zoomsrc="/media/v2/google-apac.webp" aria-label="ขยายรูปผลงานบนจอ"><img src="/media/v2/google-apac.webp" width="986" height="501" alt="สไลด์ของ Google บนจอ มีหน้าปก Luxurer" loading="lazy" /></button><figcaption><T t={['Luxurer ขึ้นจอในวง APAC', 'Luxurer on the APAC screen']} /></figcaption></figure>
+    </div>
+    <svg class="fly__p" viewBox="0 0 300 170" aria-hidden="true"><path d="M296 20 4 74l84 28z" fill="#f3ece1" /><path d="M296 20 88 102l12 62z" fill="#7a1c16" /><path d="M296 20 100 164l40-46z" fill="#131c2b" /><path d="M296 20 124 112l92 40z" fill="#e8674f" /></svg>
+    <div class="fly__cabin" aria-hidden="true"><div class="fly__win"><i></i></div></div>
+    <div class="fly__say"><p class="fly__h"><T t={['ชนะที่กรุงเทพ แล้วได้บินต่อ', 'Won in Bangkok, then got on a plane']} /></p><p><T t={['ในฐานะ Youth Ambassador ของไทย', "As Thailand's Youth Ambassador"]} /></p></div>
+  </div>
+</div>

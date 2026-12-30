@@ -1,0 +1,23 @@
+---
+import T from '../T.astro';
+// จาก katrag.sqlite3 ของโปรเจกต์ (เล่ม DSBA 2565)
+const Q = [
+  { q: ['Data Warehousing ต้องผ่านวิชาไหนก่อน', 'What comes before Data Warehousing?'], a: ['Database System Concepts เรียนปี 2 เทอม 1 แล้วค่อยลงวิชานี้ตอนปี 3 เทอม 1', 'Database System Concepts, year 2 term 1. Then take this in year 3 term 1.'], p: [18, 25, 27, 32, 34, 69, 73, 323] },
+  { q: ['จะลง Big Data Systems ต้องเรียนอะไรมา', 'What do I need for Big Data Systems?'], a: ['Database System Concepts เหมือนกัน วิชานี้อยู่ปี 3 เทอม 2', 'Database System Concepts again. This one is in year 3 term 2.'], p: [28] },
+  { q: ['MIS เรียนต่อจากวิชาอะไร', 'What does MIS follow on from?'], a: ['พื้นฐานทางธุรกิจสำหรับไอที ของปี 1 เทอม 1 ส่วน MIS อยู่ปี 2 เทอม 2', 'Business Fundamentals for IT, year 1 term 1. MIS is year 2 term 2.'], p: [26] },
+  { q: ['โปรเจกต์จบ 2 ลงได้ตอนไหน', 'When can I take Project 2?'], a: ['ปี 4 เทอม 1 แต่ต้องผ่านโปรเจกต์ 1 ตอนปี 3 เทอม 2 ก่อน', 'Year 4 term 1, after Project 1 in year 3 term 2.'], p: [19] },
+] as any[];
+const books = [['AIT 2566', 346], ['BIT 2560', 242], ['BIT 2565', 317], ['DSBA 2560', 258], ['DSBA 2565', 403], ['IT 2560', 327], ['IT 2565', 429], ['PhD AITBA 2569', 252], ['PhD IT 2561', 156], ['PhD IT 2566', 199], ['MSc AITBA 2564', 147], ['MSc AITBA 2569', 252], ['MSc IT 2563', 182], ['MSc IT 2568', 179]];
+---
+<section class="play book" data-play="book" data-books={JSON.stringify(books)}>
+  <div class="play__say"><h4><T t={['คำตอบอยู่ในนี้แหละ หน้าไหนสักหน้า', 'The answer is in here somewhere']} /></h4>
+    <p><T t={['1 ช่องคือ 1 หน้า ลองกดเปิดหาเองก่อนก็ได้ พอเบื่อแล้วค่อยถามจิ้งจก', 'One cell is one page. Try finding it yourself first. When you give up, ask the gecko.']} /></p></div>
+  <div class="book__ask">{Q.map((x, i) => <button type="button" data-q={i} data-p={x.p.join()}><T t={x.q} /></button>)}</div>
+  <div class="book__pages"><canvas aria-label="หน้าเอกสาร 3,689 หน้า จาก 14 เล่ม" role="img"></canvas><span class="book__tag" hidden></span></div>
+  <div class="book__out" aria-live="polite"><p data-hint><T t={['14 เล่ม 3,689 หน้า ใน 950 หน้าเป็นภาพสแกนที่ต้องให้ OCR อ่านก่อน', '14 books, 3,689 pages. 950 of them are scans that needed OCR first.']} /></p>{Q.map((x) => <p data-a hidden><b><T t={x.a} /></b><span><T t={[`เจอในเล่ม DSBA 2565 หน้า ${x.p.join(', ')}`, `Found in DSBA 2565, p. ${x.p.join(', ')}`]} /></span></p>)}</div>
+</section>
+<section class="play peek">
+  <div class="peek__win" tabindex="0"><img src="/media/v2/ocr-screenshot.webp" alt="หน้าจอ Jingjok-Thorius ของจริง" loading="lazy" /></div>
+  <div><h4><T t={['ของจริงหน้าตาแบบนี้', 'The real thing']} /></h4><p><T t={['เลื่อนดูในกรอบได้ คำถามที่มีคำตอบในตาราง ดึงจากฐานข้อมูลตรงๆ ใช้ 0.2 วินาที และกดดู SQL ได้ ส่วน LLM ใช้เฉพาะตอนต้องให้เหตุผล', 'Scroll inside the frame. If the answer sits in a table it comes straight from the database in 0.2 seconds, with the SQL on show. The LLM only steps in when reasoning is needed.']} /></p>
+    <canvas data-dots="1240,1235" data-odd="1" data-lazy></canvas><p class="mut"><T t={['ลองถาม 1,240 ข้อ ถูกครบ 1,235 จุดที่ต่างคือ 5 ข้อที่ถูกบางส่วน กว่าจะถึงตรงนี้ บางรอบที่เจอสำนวนใหม่ถูกแค่ครึ่งเดียว', 'We asked 1,240 questions and 1,235 came back fully right. The odd dots are the 5 that were partly right. Earlier rounds with new phrasing got only about half.']} /></p></div>
+</section>

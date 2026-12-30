@@ -1,0 +1,91 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Paradee Pimolekaksorn — Data Engineering, Data Science & Data Analytics portfolio.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="th" data-lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chonburi&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai+Looped:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Syne:wght@800&family=Taviraj:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-nav" role="banner">
+      <a href="/" class="site-nav__brand">Paradee Pimolekaksorn</a>
+      <nav class="site-nav__links" aria-label="Primary navigation">
+        <a href="/#work" class="nav-hide-mobile" data-nav-section="work">
+          <span class="lang-th">ผลงาน</span>
+          <span class="lang-en">Work</span>
+        </a>
+        <a href="/#honors" class="nav-hide-mobile" data-nav-section="honors">
+          <span class="lang-th">รางวัล</span>
+          <span class="lang-en">Honors</span>
+        </a>
+        <a href="/#people" class="nav-hide-mobile" data-nav-section="people">
+          <span class="lang-th">งานสอน</span>
+          <span class="lang-en">People</span>
+        </a>
+        <a href="/#hobby" class="nav-hide-mobile" data-nav-section="hobby">
+          <span class="lang-th">งานอดิเรก</span>
+          <span class="lang-en">Hobby</span>
+        </a>
+        <a href="/#contact" data-nav-section="contact">
+          <span class="lang-th">ติดต่อ</span>
+          <span class="lang-en">Contact</span>
+        </a>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" data-set-lang="th" aria-pressed="true">TH</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </header>
+
+    <slot />
+
+    <script is:inline>
+      (function () {
+        const root = document.documentElement;
+        const buttons = document.querySelectorAll('[data-set-lang]');
+        const apply = (lang) => {
+          root.setAttribute('data-lang', lang);
+          root.setAttribute('lang', lang);
+          buttons.forEach((btn) => {
+            btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === lang ? 'true' : 'false');
+          });
+          try {
+            localStorage.setItem('paradee-lang', lang);
+          } catch {}
+        };
+        try {
+          const saved = localStorage.getItem('paradee-lang');
+          if (saved === 'en' || saved === 'th') apply(saved);
+        } catch {}
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const lang = btn.getAttribute('data-set-lang');
+            if (lang === 'th' || lang === 'en') apply(lang);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

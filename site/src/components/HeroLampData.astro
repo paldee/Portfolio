@@ -1,0 +1,356 @@
+---
+// Act 1 — Scroll-locked dim studio → draggable/clickable brass cord → expanding circular light flood
+// → live dry-brush canvas eruption + sculptural DATA letters + 3D origami glass + scroll unlock
+---
+
+<section class="hero-stage" id="top" data-lit="false">
+  <!-- Theatrical expanding circular light curtain -->
+  <div class="hero-light-flood" id="heroLightFlood" aria-hidden="true"></div>
+
+  <i class="hero-disc" aria-hidden="true"></i>
+  <canvas id="heroDots" class="hero-dots" role="img" aria-label="ภาพ Paradee ประกอบจากจุด 11,000 จุด"></canvas>
+
+  <div class="hero-inner shell">
+    <!-- Left / Main Sculptural Art Area -->
+    <div class="hero-art">
+      <div class="hero-dim-guide" id="heroDimGuide" aria-live="polite">
+        <p class="hero-dim-guide__title">
+          <span class="lang-th">ข้อมูลยังกระจัดกระจายอยู่ในห้องมืด</span>
+          <span class="lang-en">The data is scattered. The room is dark.</span>
+        </p>
+        <p class="hero-dim-guide__hint">
+          <span class="lang-th">ดึงสายโคมไฟทางขวาลง หรือกดที่โคม แล้วดูว่ามันรวมกันเป็นอะไร ↗</span>
+          <span class="lang-en">Pull the lamp cord on the right, or click it, and see what it turns into ↗</span>
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Draggable / Clickable Brass Pull-Chain Control -->
+    <div class="lamp-rig" id="lampRig">
+      <div class="lamp-cord" id="lampCord">
+        <span class="lamp-cord__line" aria-hidden="true"></span>
+        <button
+          type="button"
+          class="lamp-pull-btn"
+          id="lampToggleBtn"
+          aria-pressed="false"
+          aria-label="ดึงสายลงเพื่อเปิดไฟ / Pull cord to enter"
+        >
+          <span class="lamp-bead" aria-hidden="true"></span>
+          <span class="lamp-pull-label">
+            <span class="lang-th" data-label-unlit="ดึงสายลงเพื่อเปิดไฟ" data-label-lit="หรี่ไฟ">ดึงสายลงเพื่อเปิดไฟ</span>
+            <span class="lang-en" data-label-unlit="Pull cord to enter" data-label-lit="Dim light">Pull cord to enter</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Anchored Identity Block (stays pinned at lower-right — NEVER teleports!) -->
+    <div class="hero-identity" id="heroIdentity">
+      <span class="hero-identity__rule" id="heroRule" aria-hidden="true"></span>
+      <div class="hero-identity__copy">
+        <h1 class="hero-name"><b>Paradee</b> Pimolekaksorn</h1>
+        <p class="hero-role">
+          <span class="lang-th">Data Engineering</span>
+          <span class="lang-en">Data Engineering</span>
+        </p>
+        <p class="hero-sub">
+          <span class="lang-th">ชอบทำให้ข้อมูลที่อยู่กันคนละที่ คุยกันรู้เรื่อง</span>
+          <span class="lang-en">I get scattered data talking to each other.</span>
+        </p>
+        <p class="hero-meta mono">KMITL · GPA 3.93 · TOEIC 735</p>
+        <div class="hero-actions" id="heroScrollCue">
+          <a href="#work" class="inline-link hero-cta">
+            <span class="lang-th">เลื่อนดูผลงาน</span>
+            <span class="lang-en">Explore work</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-stage {
+    position: relative;
+    min-height: 100svh;
+    background-color: #080706;
+    color: var(--ivory-light);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    transition: color 0.65s ease;
+  }
+
+  .hero-stage[data-lit='true'] {
+    color: var(--ink-primary);
+  }
+
+  /* Expanding circular warm archival paper flood */
+  .hero-light-flood {
+    position: absolute;
+    inset: 0;
+    background: var(--paper-warm);
+    clip-path: circle(0% at 86% 18%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.9fr);
+    align-items: end;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    padding-top: clamp(5.5rem, 9vw, 7.2rem);
+    padding-bottom: clamp(2.2rem, 4.5vw, 3.8rem);
+    min-height: calc(100svh - 4.2rem);
+  }
+
+  .hero-art {
+    position: relative;
+    align-self: stretch;
+    min-height: clamp(22rem, 58svh, 39rem);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  /* Unmistakable dim-room center invitation (fades cleanly when lit) */
+  .hero-dim-guide {
+    position: absolute;
+    left: 0;
+    top: 44%;
+    transform: translateY(-50%);
+    z-index: 12;
+    max-width: 28rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-stage[data-lit='true'] .hero-dim-guide {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-62%);
+  }
+
+  .hero-dim-guide__title {
+    font-family: var(--font-serif-th);
+    font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+    font-weight: 500;
+    line-height: 1.24;
+    color: var(--ivory-light);
+  }
+
+  html[data-lang='en'] .hero-dim-guide__title {
+    font-family: var(--font-serif-en);
+  }
+
+  .hero-dim-guide__hint {
+    font-size: var(--text-base);
+    color: #e5be69;
+    line-height: 1.65;
+    max-width: 34ch;
+  }
+
+  .hero-dots { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+  .hero-disc { position: absolute; z-index: 1; left: var(--dx, 34%); top: var(--dy, 40%); width: var(--ds, 60svh); aspect-ratio: 1; border-radius: 50%; background: #d79a35; translate: -50% -50%; scale: 0; transition: scale 1.1s cubic-bezier(.2,1.25,.3,1) .25s; }
+  .hero-stage[data-lit='true'] .hero-disc { scale: 1; }
+
+  /* Brass Pull Chain — visibly inviting & draggable */
+  .lamp-rig {
+    position: absolute;
+    top: 3.4rem;
+    right: clamp(1.5rem, 6vw, 6.5rem);
+    z-index: 25;
+  }
+
+  .lamp-cord {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: top center;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .lamp-cord:active {
+    cursor: grabbing;
+  }
+
+  .lamp-cord__line {
+    width: 2px;
+    height: clamp(6.5rem, 17svh, 11.5rem);
+    background: linear-gradient(180deg, rgba(200, 146, 42, 0.35), #e5be69);
+    display: block;
+  }
+
+  .lamp-pull-btn {
+    border: 0;
+    background: transparent;
+    width: 9rem; /* กว้างคงที่ ป้ายเปลี่ยนคำแล้วสายไม่ขยับ */
+    padding: 0.2rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--ochre-data);
+  }
+
+  .lamp-bead {
+    width: 22px;
+    height: 32px;
+    border-radius: 999px 999px 6px 6px;
+    background: linear-gradient(145deg, #f3d27d, #a57218);
+    display: block;
+    box-shadow:
+      0 0 0 6px rgba(200, 146, 42, 0.14),
+      0 8px 26px rgba(200, 146, 42, 0.45);
+    transition: transform 0.25s ease, box-shadow 0.4s ease;
+  }
+
+  .hero-stage[data-lit='true'] .lamp-bead {
+    box-shadow: 0 6px 14px rgba(13, 12, 11, 0.22);
+  }
+
+  .lamp-pull-btn:hover .lamp-bead {
+    transform: translateY(6px);
+  }
+
+  .lamp-pull-label {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #f3d27d;
+    white-space: nowrap;
+    border-bottom: 1px solid rgba(243, 210, 125, 0.55);
+    padding-bottom: 0.16rem;
+    transition: color 0.4s ease, border-color 0.4s ease;
+  }
+
+  .hero-stage[data-lit='true'] .lamp-pull-label {
+    color: var(--ink-primary);
+    border-bottom-color: var(--rule-light-strong);
+  }
+
+  /* Anchored Identity Block */
+  .hero-identity {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: stretch;
+    gap: clamp(1rem, 2vw, 1.75rem);
+    padding-bottom: clamp(0.4rem, 1.2vw, 1rem);
+    justify-self: end;
+    max-width: 36rem;
+    width: 100%;
+  }
+
+  .hero-identity__rule {
+    width: 1.5px;
+    background: currentColor;
+    opacity: 0.36;
+    transform-origin: top center;
+    transform: scaleY(0.24);
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    flex-shrink: 0;
+  }
+
+  .hero-stage[data-lit='true'] .hero-identity__rule {
+    transform: scaleY(1);
+    opacity: 0.82;
+  }
+
+  .hero-name {
+    font-family: var(--font-serif-en) !important;
+    font-size: clamp(1.5rem, 2.5vw, 2.3rem);
+    font-weight: 500;
+    line-height: 1.15;
+    color: inherit;
+    margin-bottom: 0.42rem;
+  }
+
+  .hero-name b { display: block; font: 400 clamp(3.6rem, 6.8vw, 7.6rem)/1.12 var(--font-poster); letter-spacing: -.03em; margin-left: -.04em; }
+
+  .hero-role {
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--ochre-data);
+    margin-bottom: 0.45rem;
+  }
+
+  .hero-stage[data-lit='true'] .hero-role {
+    color: var(--slate-data);
+  }
+
+  .hero-sub {
+    font-size: var(--text-sm);
+    opacity: 0.72;
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-meta {
+    font-size: 0.76rem;
+    opacity: 0.64;
+    letter-spacing: 0.04em;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-actions {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.55s ease 0.4s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
+  }
+
+  .hero-stage[data-lit='true'] .hero-actions {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .hero-cta {
+    font-family: var(--font-sans);
+    font-weight: 500;
+  }
+
+  @media (max-width: 960px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      align-items: start;
+      padding-top: 6rem;
+      gap: 2rem;
+    }
+
+    .hero-art {
+      min-height: 58svh;
+    }
+
+    .hero-dim-guide {
+      top: 48%;
+      max-width: 19rem;
+    }
+
+
+    .hero-identity {
+      justify-self: start;
+      max-width: 100%;
+    }
+
+    .lamp-rig {
+      top: 3.2rem;
+      right: 0;
+    }
+
+    .lamp-cord__line {
+      height: 4.5rem;
+    }
+  }
+</style>

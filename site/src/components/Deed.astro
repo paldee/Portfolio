@@ -1,0 +1,66 @@
+---
+// ข้างในของงานใหญ่: งานนี้ทำอะไร (เดโม) แล้วตามด้วยรูปใหญ่ เห็นเต็มภาพไม่ครอบ
+import sharp from 'sharp';
+import T from './T.astro';
+const { k } = Astro.props;
+const m = (s: string) => `/media/v2/${s}.webp`;
+const D: any = {
+  pribta: { h: ['ยอดแหลมแต่ละยอด บอกว่าในตัวอย่างมีสารอะไร', 'Every peak says what is in the sample'], p: ['พริบตาหายอดให้เอง แล้วแนบหลักฐานของสารแต่ละตัวมาให้นักวิจัยตรวจ', 'Pribta finds the peaks, then hands researchers the evidence for each compound.'],
+    pix: [['bdi-final', ['วันรับถ้วยที่ขอนแก่น 6 กรกฎาคม 2026', 'Trophy day in Khon Kaen, 6 July 2026']]] },
+  luxurer: { h: ['เตือนก่อนโอน', 'A warning before the transfer'], p: ['ส่งแชตที่น่าสงสัยเข้า LINE แล้ว Luxurer อ่านให้ว่าเสี่ยงแค่ไหน ถ้าไม่ชอบมาพากลก็กดแจ้งความต่อได้เลย', 'Send a suspicious chat to LINE. Luxurer reads how risky it is, and you can report it from there.'],
+    pix: [['google-stage', ['ประกาศผลที่กรุงเทพ', 'Results in Bangkok']], ['google-group', ['20 ทีมสุดท้าย ในเฟรมเดียว', 'Twenty finalist teams, one frame']]] },
+  doctor: { h: ['ตัวที่เรียบง่ายที่สุดชนะ', 'The simplest one won'], p: ['โจทย์คือข้อสอบแพทย์ภาษาไทยแบบเลือกตอบ ต้องตอบให้ถูกและให้ทันเวลา', 'The task: Thai multiple-choice medical exams, answered correctly and on time.'],
+    pix: [['cmkl-stage', ['ขึ้นเวทีคืนประกาศผล', 'On stage on results night']], ['cmkl-2nd', ['ที่ 2 กับแก้วชาไทยใส่แว่น', 'Second place, and a Thai tea in glasses']], ['cmkl-team', ['ได้ถุงฟ้าคนละใบ', 'Everyone got a blue bag']]] },
+};
+const x = D[k];
+const pix = await Promise.all(x.pix.map(async ([s, c]: any) => { const q = await sharp(`public/media/v2/${s}.webp`).metadata(); return { s, c, w: q.width!, h: q.height! }; }));
+---
+<div class="deed" data-poster={k}>
+  <div class="deed__in">
+    <div class="deed__top"><h3><T t={x.h} /></h3><p><T t={x.p} /></p></div>
+
+    {k === 'pribta' && (
+      <div class="nmr">
+        <div class="nmr__bar"><button type="button" class="deed__btn" id="blinkBtn"><T t={['อ่าน 60 ตัวอย่างให้ดู', 'Read 60 samples']} /></button><output id="blinkOut"><b>60</b>/60 <span></span></output></div>
+        <button type="button" class="nmr__g" data-zoomsrc={m('bdi-nmr-shot')} aria-label="ขยายกราฟ NMR"><img src={m('bdi-nmr-shot')} width="1796" height="371" alt="กราฟ NMR จริงจากโปรเจกต์ มียอดแหลมหลายยอด" id="blinkImg" loading="lazy" /></button>
+      </div>
+    )}
+    {k === 'luxurer' && (
+      <div class="lux">
+        <div class="lux__chat" id="lux">
+          <p class="lux__msg"><T t={['ที่รัก ช่วยโอนให้ก่อนได้ไหม เดี๋ยวคืน', 'Babe, can you transfer me some money first? I will pay you back']} /></p>
+          <div class="lux__card">
+            <p><T t={['Luxurer อ่านแล้ว', 'Luxurer has read it']} /></p>
+            <div class="lux__m" aria-hidden="true"><i></i></div>
+            <div class="lux__l"><span>0 <T t={['ปลอดภัย', 'safe']} /></span><span><T t={['เสี่ยงมาก', 'high risk']} /> 100</span></div>
+            <p class="lux__cib"><T t={['แจ้งความกับ CIB', 'Report to CIB']} /></p>
+          </div>
+          <small><T t={['ข้อความสมมติ วาดใหม่ให้เห็นวิธีทำงาน', 'Made-up message, redrawn to show how it works']} /></small>
+        </div>
+        <figure><button type="button" data-zoomsrc={m('luxurer-arch')} aria-label="ขยายแผนผังระบบ"><img src={m('luxurer-arch')} width="1404" height="712" alt="แผนผังระบบ Luxurer: ข้อความเข้า Gemini, Vertex AI ให้คะแนน 0–100, Cloud Vision ตรวจรูป แล้วรวมผลส่งกลับ LINE" loading="lazy" /></button><figcaption><T t={['ข้างหลังต่อกันแบบนี้ จากสไลด์ของทีม', 'How it connects behind the scenes, from our deck']} /></figcaption></figure>
+      </div>
+    )}
+    {k === 'doctor' && (
+      <div class="lux lux--doc">
+        <div class="exam">
+          {[[['หลายโมเดลช่วยกัน', 'Several models together'], '0.72', 0.72], [['วางแผนแล้วค่อยทำ', 'Plan, then execute'], '0.74', 0.74], [['ตัวที่เรียบง่ายที่สุด', 'The simplest one'], '> 0.85', 0.85]].map(([l, v, w]: any, i) => <div class:list={[i === 2 && 'is-win']}><span><T t={l} /></span><b>{v}</b><i style={`--w:${w}`}></i></div>)}
+          <p><T t={['ความแม่นยำ เต็ม 1 ตัวที่ชนะตอบเฉลี่ยไม่ถึง 15 วินาที', 'Accuracy out of 1. The winner answers in under 15 seconds on average.']} /></p>
+        </div>
+        <figure><button type="button" data-zoomsrc={m('cmkl-app')} aria-label="ขยายหน้าจอผู้ช่วย"><img src={m('cmkl-app')} width="1280" height="569" alt="หน้าจอผู้ช่วยสุขภาพ Thunder" loading="lazy" /></button><figcaption><T t={['หน้าตาผู้ช่วยที่ทำไปเสนอ', 'The assistant we presented']} /></figcaption></figure>
+      </div>
+    )}
+
+    <div class="deed__pix">
+      {k === 'pribta' && (
+        <div class="ev">
+          <p><T t={['ใบหลักฐานหนึ่งใบ', 'One evidence card']} /></p>
+          <strong><T t={['ซูโครส', 'Sucrose']} /></strong>
+          <span class="ev__f">C<sub>12</sub>H<sub>22</sub>O<sub>11</sub></span>
+          <dl><dt><T t={['เจอยอดที่ (ppm)', 'Peaks found at (ppm)']} /></dt><dd>{['5.41', '4.22', '4.06', '3.88', '3.68', '3.56'].map((n) => <b>{n}</b>)}</dd></dl>
+          <small><T t={['พิมพ์ใหม่จากหน้าจอต้นแบบ NMRSuite', 'Reset from our NMRSuite prototype screen']} /></small>
+        </div>
+      )}
+      {pix.map((q: any) => <figure style={`--r:${(q.w / q.h).toFixed(3)}`}><button type="button" data-zoomsrc={m(q.s)} aria-label={q.c[0]}><img src={m(q.s)} width={q.w} height={q.h} alt={q.c[0]} loading="lazy" /></button><figcaption><T t={q.c} /></figcaption></figure>)}
+    </div>
+  </div>
+</div>

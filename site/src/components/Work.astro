@@ -1,0 +1,42 @@
+---
+import T from './T.astro';
+import Jacket from './Jacket.astro';
+import ProjectStory from './ProjectStory.astro';
+import { STORIES } from '../data/stories';
+const tabs = [['all', 'ทั้งหมด', 'All'], ['de', 'Data Engineering', 'Data Engineering'], ['ds', 'Data Science', 'Data Science'], ['da', 'Data Analytics', 'Data Analytics']];
+---
+<section class="work" id="work">
+  <div class="work__top">
+    <h2><T t={['หยิบสักแผ่น', 'Pick a record']} /></h2>
+    <p><T t={['งานที่เคยทำมา 7 ชิ้น เริ่มจาก Data Engineering ซึ่งเป็นสายหลัก', 'Seven things I have built. Data engineering comes first, because that is my main thing.']} /></p>
+    <div class="work__tabs" role="group" aria-label="Filter">
+      {tabs.map(([k, th, en], i) => <button type="button" data-tab={k} aria-pressed={i === 0 ? 'true' : 'false'}><T t={[th, en]} /></button>)}
+    </div>
+  </div>
+  <div class="shelf" id="shelf">
+    {STORIES.map((s, i) => (
+      <button type="button" class="shelf__item" data-pick={s.slug} data-tracks={s.tracks.join(',')} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={s.name}>
+        <Jacket s={s} />
+      </button>
+    ))}
+  </div>
+  <div class="shelf__rail" aria-hidden="true"></div>
+  <div class="shelf__cap" id="shelfCap">
+    {STORIES.map((s, i) => (
+      <div data-cap={s.slug} hidden={i !== 0}>
+        <strong>{s.name}</strong><p><T t={s.what} /></p>
+        <small><T t={s.who} /></small>
+        <em class="cap__go"><T t={['กดเพื่อเปิดแผ่นนี้', 'Press to open this record']} /></em><em class="cap__now"><T t={['กำลังเปิดอยู่ เลื่อนลงไปดูได้เลย', 'Now open, scroll down']} /></em>
+      </div>
+    ))}
+  </div>
+  <div id="stories">
+    {STORIES.map((s, i) => <ProjectStory s={s} next={STORIES[i + 1]} hidden={i !== 0} />)}
+  </div>
+  <nav class="deckbar" id="deckbar" aria-label="เลือกแผ่น" inert>
+    <span class="deckbar__d" aria-hidden="true"></span><b id="deckNow">{STORIES[0].name}</b>
+    <a href="#shelf" id="deckShelf"><T t={['กลับไปที่ชั้น', 'Back to shelf']} /></a>
+    <button type="button" id="deckNext"><T t={['ต่อไป', 'Next']} />: <span>{STORIES[1].name}</span> →</button>
+  </nav>
+</section>
+<dialog class="zoom" id="zoom"><img alt="" /><button type="button" aria-label="Close">×</button></dialog>

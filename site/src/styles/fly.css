@@ -1,0 +1,49 @@
+/* บินไปกัวลาลัมเปอร์ แบบปกแผ่นแจ๊ส */
+.fly{position:relative;z-index:1;background:var(--slate-data);color:var(--ivory-light)}
+.fly.is-live{height:430svh}
+.fly__pin{position:relative;height:100svh;min-height:36rem;overflow:hidden}
+.is-live .fly__pin{position:sticky;top:0;min-height:0}
+/* พระอาทิตย์ = แผ่นเสียง */
+.fly__sun{position:absolute;left:50%;top:50%;width:min(64vw,84svh);aspect-ratio:1;margin:calc(min(64vw,84svh)/-2)}
+.fly__sun i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--slate-data) 0 2.2%,#f3ece1 2.4% 9%,#a12921 9.2% 22%,transparent 22.2%),repeating-radial-gradient(circle,transparent 0 1.55%,rgba(93,26,18,.34) 1.6% 1.85%),conic-gradient(from 20deg,#e6b04f 0 9%,#d79a35 9% 50%,#e6b04f 50% 59%,#d79a35 59%)}
+.fly__c{position:absolute;fill:#4a677d;min-width:8rem;height:auto}
+.fly__c rect:nth-child(2){fill:#6d8a9e}.fly__c:nth-of-type(even) rect:nth-child(3){fill:#e8674f}.fly__c:nth-of-type(odd) rect:nth-child(1){fill:#f6c878}
+.fly__w{position:absolute;left:var(--gutter);top:calc(3.2rem + 1svh);margin:0;font:400 min(13vw,25svh)/1.35 var(--font-poster)!important;letter-spacing:-.03em;white-space:nowrap;max-width:none}
+.fly__w b{display:inline-block;font-weight:400;color:#f3ece1}
+.fly__w b:nth-child(3n+2){color:#a9cbdb;translate:0 .07em}
+.fly__w b:nth-child(3n){color:#ff8a70;translate:0 -.03em}
+.fly__w .lang-en{font-size:.8em}
+.fly__w--a{top:26%;font-size:min(24vw,44svh)!important;visibility:hidden}
+.fly:not(.is-live) .fly__c{display:none}.fly:not(.is-live) .fly__sun{translate:-14vw 10svh}
+.is-live .fly__w--a,.is-live .fly__p{visibility:visible}
+.fly__p{position:absolute;left:0;top:34%;width:min(46vw,38rem);visibility:hidden}
+.fly__team{position:absolute;left:2vw;bottom:-3svh;border:0;padding:0;background:none;cursor:zoom-in}
+.fly__team img{display:block;width:auto;height:min(73svh,54vw)}
+.fly__side{position:absolute;right:var(--gutter);top:calc(3.2rem + min(17.5vw,32svh));width:min(27vw,25rem,46svh)}
+.fly__h{font:400 clamp(1.7rem,3.1vw,3rem)/1.45 var(--font-poster);text-wrap:balance}
+.fly__side p+p{font-size:1.2rem}
+.fly__side figure{margin:1.2rem 0 0}
+.fly__side button{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
+.fly__side img{display:block;width:100%;height:auto}
+.fly__side figcaption{margin-top:.5rem;font-size:1rem;line-height:1.5}
+.fly__cabin,.fly__say{display:none}
+.is-live .fly__cabin{display:block;position:absolute;inset:0;transform-origin:50% 53%}
+.fly__win{position:absolute;left:50%;top:53%;translate:-50% -50%;width:44svh;height:66svh;border-radius:21svh;overflow:hidden;box-shadow:0 0 0 1.4svh #d3c9b8,0 0 0 4svh #f8f4ec,0 0 0 4.6svh #cfc4b1,0 0 0 200vmax var(--paper-warm)}
+.fly__win i{position:absolute;inset:0;background:#f8f4ec;border-bottom:1.4svh solid #d3c9b8}
+.fly__win i::after{content:"";position:absolute;left:50%;bottom:2.4svh;width:9svh;height:1.2svh;translate:-50% 0;border-radius:1svh;background:#cfc4b1}
+.is-live .fly__say{display:block;position:absolute;left:var(--gutter);top:50%;translate:0 -50%;width:min(26rem,calc(50vw - 30svh - var(--gutter)));color:var(--ink-primary)}
+.fly__say p+p{margin-top:.8rem;font-size:1.15rem}
+@media (max-width:860px){
+  .fly__sun{width:92vw;margin:-46vw}
+  .fly__w{font-size:13.2vw!important;top:4.2rem}
+  .fly__w--a{font-size:25vw!important;top:34%}
+  .fly__p{width:64vw}
+  .fly__team{left:50%;margin-left:-49vw}
+  .fly__team img{width:98vw;height:auto}
+  .fly__side{left:var(--gutter);right:var(--gutter);width:auto;top:calc(4.2rem + 20vw);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1.2rem;align-items:start}
+  .fly__side figure{grid-column:2;grid-row:1/4;margin:0}
+  .fly__side p+p{font-size:1rem}
+  .fly__win{top:62%;width:36svh;height:54svh;border-radius:17svh}
+  .is-live .fly__cabin{transform-origin:50% 62%}
+  .is-live .fly__say{top:5.4rem;translate:none;width:auto;right:var(--gutter)}
+}

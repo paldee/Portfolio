@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectStory from '../../components/ProjectStory.astro';
+import { STORIES } from '../../data/stories';
+import '../../styles/work.css';
+import '../../styles/plays.css';
+export const getStaticPaths = () => STORIES.map((s, i) => ({ params: { slug: s.slug }, props: { s, next: STORIES[(i + 1) % STORIES.length] } }));
+const { s, next } = Astro.props;
+---
+<Layout title={`${s.name} — Paradee Pimolekaksorn`} description={s.lede[1]}>
+  <main><ProjectStory s={s} next={next} solo /></main>
+  <dialog class="zoom" id="zoom"><img alt="" /><button type="button" aria-label="Close">×</button></dialog>
+  <script>
+    import { initWork } from '../../scripts/work';
+    initWork();
+  </script>
+</Layout>

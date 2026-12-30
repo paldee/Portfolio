@@ -1,0 +1,81 @@
+---
+// งานรอง: ตั๋วบอกแค่อันดับ ชี้แล้วรูปโผล่ กดแล้วเปิดใบใหญ่ ทุกใบใช้โครงเดียวกัน (ภาพซ้าย เรื่องขวา รูปเล็กล่าง)
+import T from './T.astro';
+const m = (s: string) => `/media/v2/${s}.webp`;
+const days = [[['เปลี่ยนหลอดไฟ', 'Change a light bulb'], 7], [['ซ่อมไฟฟ้า', 'Fix the electrics'], 8], [['ซ่อมถนน', 'Repair a road'], 30], [['ตัดกิ่งไม้', 'Trim a tree'], 33], [['ฝาท่อระบายน้ำ', 'Drain cover'], 127]] as any[];
+const HM = ['ชมเชย', 'Hon. mention'], FN = ['Finalist', 'Finalist'];
+const TK: any[] = [
+  { k: 'kk', rank: ['ที่ 1', '1st'], name: ['ทายว่าคำร้องจะเสร็จเร็วแค่ไหน', 'Predicting how fast complaints get fixed'], ev: 'BDI Khon Kaen', yr: 2026, pic: 'kk-board',
+    h: ['แจ้งวันนี้ กี่\u2060วันถึงเสร็จ', 'Report it today. Fixed when?'],
+    p: ['โจทย์ให้ทายว่าคำร้องของชาวขอนแก่นจะเสร็จเร็วแค่ไหน 4 ระดับ เราทายถูก 73 จาก 100 เรื่อง ที่ 2 ได้ 72', 'The task: guess how fast a Khon Kaen complaint gets fixed, in four levels. We got 73 in 100 right. Second place got 72.'],
+    link: ['https://github.com/Paldee/BDI-Khon-Kaen-Citizen-Service-Resolution-Classification', 'GitHub', 'GitHub'],
+    thumbs: [['kk-board', 1048, 852, ['ตารางคะแนนวันจบ', 'The final leaderboard']]] },
+  { k: 'og', rank: HM, name: ['O-Guard บทเรียนอาชีพในมือถือ', 'O-Guard, trade lessons on a phone'], ev: 'KBank AFTERKLASS', yr: 2025, pic: 'kbank-cheque', big: [1280, 853, 'ทีม O-Guard ถือเช็ครางวัลชมเชยบนเวที KBank AFTERKLASS'],
+    h: ['ไม่ได้เรียนต่อ แต่ยังอยากมีอาชีพ', 'Left school, still wants a trade'],
+    p: ['O-Guard คือบทเรียนสั้นๆ ในมือถือ ให้เรียนระหว่างที่ยังต้องทำงานหาเงิน', 'O-Guard puts short lessons on a phone, for people who still have to work.'],
+    link: ['https://canva.link/gajw82key4iv3ik', 'สไลด์', 'Slides'],
+    thumbs: [['kbank-pitch', 1280, 853, ['ตอนขึ้นพูด', 'The pitch']], ['kbank-fun', 1280, 853, ['หลังงานจบ', 'After the show']], ['oguard-ui', 1037, 615, ['หน้าจอแอป', 'The app']]] },
+  { k: 'ed', rank: HM, name: ['EduSpark ติวเตอร์ที่ต้องสู้กับบอส', 'EduSpark, a tutor with boss fights'], ev: 'Super AI Engineer 5', yr: 2025, pic: 'edu-team',
+    h: ['อยากตีบอส ต้องแก้สมการก่อน', 'Solve the equation to hit the boss'],
+    p: ['EduSpark คือ AI ติวเตอร์สำหรับเด็กในพื้นที่ห่างไกล เราดูแลงานออกแบบ', 'EduSpark is an AI tutor for students in remote areas. I worked on the design.'],
+    link: ['https://github.com/Paldee/Eduspark-SuperAI5', 'GitHub', 'GitHub'],
+    thumbs: [['edu-school', 446, 327, ['ไปคุยกับโรงเรียนผาขวางวิทยา', 'Talking with Pha Khwang Wittaya School']], ['edu-team', 1100, 619, ['โต๊ะทีมเรา', 'Our table']]] },
+  { k: 'nn', rank: HM, name: ['เตร็ดเตร่ จัดทริปน่านทั้งปี', 'trade-TRE, Nan all year round'], ev: 'Nan Beyond Seasons', yr: 2026, pic: 'trade-tre-live', big: [1280, 800, 'หน้าเว็บเตร็ดเตร่'],
+    h: ['น่านไม่ได้มีแค่หน้าหนาว', 'Nan is not only for winter'],
+    p: ['เว็บที่ดูอากาศตอนนี้ แล้วจัดทริป 3 วันให้ได้ทั้ง 12 เดือน', 'It checks the weather now and plans three days, any month of the year.'],
+    link: ['https://trade-tre-ai-seasonal-travel-planne.vercel.app/', 'ลองใช้', 'Try it'], thumbs: [] },
+  { k: 'ch', rank: FN, name: ['ฉลุย เตือนก่อนถึงถนนที่ขุดอยู่', 'Chalui, warns you before roadworks'], ev: 'BDI Bangkok', yr: 2026, pic: 'road2', big: [461, 460, 'ริมถนนที่ถูกขุดเป็นหลุมลึก มีธงแดงขาวกั้น'],
+    h: ['ถนนขุดขนาดนี้ ไม่มีแอปไหนเตือน', 'A hole this big, and no app said a word'],
+    p: ['เราไปถามกรมทางหลวงถึงที่ แล้วออกแบบให้คนคุมงานปักหมุดเอง คนขับจะได้รู้ล่วงหน้า', 'We went to ask the Department of Highways, then designed it so site crews drop the pin and drivers know ahead.'],
+    link: ['https://canva.link/gskox4e2ewf4i69', 'สไลด์', 'Slides'],
+    thumbs: [['road1', 464, 464, ['อีกมุมของหลุม', 'The other side']], ['canva-chalui-field', 473, 316, ['ที่กรมทางหลวง', 'At the Highways office']], ['chalui-app', 431, 931, ['ต้นแบบแอป', 'The prototype']]] },
+  { k: 'bc', rank: FN, name: ["Big's Seed Talent Camp", "Big's Seed Talent Camp"], ev: 'Big C', yr: 2025, pic: 'bigc-team', big: [1000, 707, 'ภาพทีมในสไลด์ Big C'],
+    h: ['เอาหัวตัวเองไปแปะครบทุกคน', 'We pasted our own heads on'],
+    p: ['หน้าแรกของสไลด์ ข้างในคือข้อเสนอเรื่องชั้นสินค้า บรรยากาศร้าน และการตลาด', 'That is slide one. Inside are ideas for shelves, store feel and marketing.'],
+    thumbs: [['bigc-journey', 1280, 720, ['สไลด์ Customer Journey', 'The customer journey slide']]] },
+];
+---
+<div class="also" id="also">
+  <div class="also__top"><h2><T t={['ตั๋วที่เก็บไว้', 'Ticket stubs']} /></h2><p><T t={['อีก 6 สนามที่ไปมา ฉีกใบไหนก็ได้ดูข้างใน', 'Six more rounds I played. Tear one to look inside.']} /></p></div>
+  {TK.map((x) => (
+    <div class="also__i" data-c={x.k}>
+      <button type="button" class="tk also__b" aria-haspopup="dialog" aria-controls={`also-${x.k}`}>
+        <img class="tk__pic" src={m(x.pic)} width="300" height="200" alt="" loading="lazy" />
+        <span class="tk__main"><strong><T t={x.rank} /></strong><span><T t={x.name} /></span><small>{x.ev}</small></span>
+        <span class="tk__stub"><b>{x.yr}</b><span><T t={['ฉีกดู', 'Tear']} /></span></span>
+      </button>
+      <dialog class="also__p" id={`also-${x.k}`} aria-label={x.name[0]}>
+        <button type="button" class="also__x" aria-label="ปิด">×</button>
+        <div class="tc">
+          <div class:list={['tc__media', !x.big && 'tc__media--play']}>
+            {x.big && <button type="button" data-zoomsrc={m(x.pic)} aria-label={x.big[2]}><img src={m(x.pic)} width={x.big[0]} height={x.big[1]} alt={x.big[2]} loading="lazy" /></button>}
+            {x.k === 'kk' && (
+              <div class="days">
+                {days.map(([t, d]: any) => <div><span><T t={t} /></span><b>{d} <T t={['วัน', 'days']} /></b><i style={`--d:${d / 127}`} data-day></i></div>)}
+                <small><T t={['ค่ากลางจากข้อมูลฝึกของโจทย์ 328 เรื่อง', 'Medians from the 328 training records']} /></small>
+              </div>
+            )}
+            {x.k === 'ed' && (
+              <div class="boss" id="boss" data-step="0">
+                <div class="boss__scr"><img src={m('edu-game1')} width="797" height="534" alt="มอนสเตอร์สีแดงท้าสู้" loading="lazy" /><img src={m('edu-game2')} width="722" height="483" alt="โจทย์ 3x + 5 = 20 ค่า x คือเท่าไร" loading="lazy" /><b class="boss__hit" aria-hidden="true">-1</b></div>
+                <button type="button" class="boss__go" id="bossGo"><T t={['สู้!', 'Fight!']} /></button>
+                <div class="boss__q" id="bossQ" hidden><p>3x + 5 = 20 <T t={['แล้ว x คือ', 'so x is']} /></p>{[5, 4, 6, 7].map((n) => <button type="button" data-n={n}>{n}</button>)}</div>
+                <p class="boss__out" id="bossOut" role="status"></p>
+                <small><T t={['ภาพตัวอย่างเกมจากสไลด์ที่เสนอ เราทำให้กดได้บนหน้านี้', 'Concept screens from our pitch deck, made playable for this page.']} /></small>
+              </div>
+            )}
+          </div>
+          <div class="tc__body">
+            <p class="tc__rank"><strong><T t={x.rank} /></strong><span>{x.ev}, {x.yr}</span></p>
+            <h3><T t={x.h} /></h3>
+            <p><T t={x.p} /></p>
+            {x.k === 'og' && <p class="tc__note"><T t={['ทีมประเมินไว้ว่าลงทุน 1 บาท คืนให้สังคม 3.18 บาท ยังเป็นตัวเลขในแผน ไม่ใช่ผลจริง', 'We projected 3.18 baht of social value per baht spent. That is from our plan, not a result.']} /></p>}
+            {x.k === 'ch' && <ul class="tc__apps">{['Google Maps', 'Waze', 'Papago'].map((a) => <li>{a} <em><T t={['เงียบ', 'silent']} /></em></li>)}<li class="is-us"><T t={['ฉลุย', 'Chalui']} /> <em><T t={['เตือนก่อนถึง', 'warns you first']} /></em></li></ul>}
+            {x.link && <p class="tc__link"><a href={x.link[0]} target="_blank" rel="noopener"><T t={[x.link[1], x.link[2]]} /> ↗</a></p>}
+            {x.thumbs.length > 0 && <div class:list={['tc__thumbs', x.thumbs.length === 1 && 'is-one']}>{x.thumbs.map(([s, w, h, c]: any) => <figure><button type="button" data-zoomsrc={m(s)} aria-label={c[0]}><img src={m(s)} width={w} height={h} alt={c[0]} loading="lazy" /></button><figcaption><T t={c} /></figcaption></figure>)}</div>}
+          </div>
+        </div>
+      </dialog>
+    </div>
+  ))}
+</div>

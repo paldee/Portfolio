@@ -1,0 +1,106 @@
+---
+import sharp from 'sharp';
+import T from './T.astro';
+import Jacket from './Jacket.astro';
+import Agri from './plays/Agri.astro';
+import Agentic from './plays/Agentic.astro';
+import Shabu from './plays/Shabu.astro';
+import Ocean from './plays/Ocean.astro';
+import Ocr from './plays/Ocr.astro';
+import Rival from './plays/Rival.astro';
+import Games from './plays/Games.astro';
+import type { Story, Media, L } from '../data/stories';
+interface Props { s: Story; next?: Story; hidden?: boolean; solo?: boolean }
+const { s, next, hidden, solo } = Astro.props;
+const Play = ({ agrichain: Agri, 'agentic-bi': Agentic, 'shabu-pos': Shabu, 'blue-sentinel': Ocean, 'ocr-course': Ocr, 'competitor-sales': Rival, 'game-sales': Games } as any)[s.slug];
+const H = solo ? 'h1' : 'h3';
+const dim = async (m: Media) => {
+  if (m.t !== 'img') return {};
+  const { width, height } = await sharp(`public${m.src}`).metadata();
+  return { w: width, h: height };
+};
+const beats = await Promise.all(s.beats.map(async (b) => ({ ...b, d: await dim(b.m) })));
+---
+<article class="story" data-story={s.slug} data-p={s.slug} id={solo ? undefined : `p-${s.slug}`} hidden={hidden}>
+  <header class="story__open">
+    <div class="story__sleeve"><Jacket s={s} /></div>
+    <div class="story__intro">
+      <H class="story__head"><T t={s.head} /></H>
+      <dl class="quick">
+        {([[['ปัญหา', 'Problem'], s.quick.problem], [['เราทำ', 'My part'], s.quick.me], [['ผล', 'Result'], s.quick.result]] as [L, L][]).map(([k, t]) => <div><dt><T t={k} /></dt><dd><T t={t} /></dd></div>)}
+      </dl>
+      <div class="story__acts">
+        <button type="button" class="howbtn" data-how aria-expanded="false" aria-controls={`how-${s.slug}`}><i aria-hidden="true"></i><span data-how-open><T t={['อยากรู้ว่าทำยังไง', 'How was it made?']} /></span><span data-how-close hidden><T t={['พับเก็บ', 'Fold it away']} /></span></button>
+        <a class="story__link" href={s.link.url} target="_blank" rel="noopener">{s.link.label} ↗</a>
+      </div>
+    </div>
+  </header>
+  <section class="how" id={`how-${s.slug}`} data-how-body hidden aria-label={`${s.name}: ทำยังไง`}>
+    <div class="how__in">
+      {s.how.map((x) => <div class="how__i"><h4><T t={x.h} /></h4><p><T t={x.p} /></p></div>)}
+      <p class="how__tools"><T t={s.who} /> · <T t={['ใช้ ', 'Built with ']} />{s.tools}</p>
+    </div>
+  </section>
+
+  <Play />
+
+  {beats.length > 0 && <div class="story__body">
+    <div class="story__beats">
+      {beats.map((b, i) => (
+        <section class="beat" data-beat={i}>
+          <h4 class="beat__h"><T t={b.h} /></h4>
+          <p class="beat__p"><T t={b.p} /></p>
+          <div class="beat__inline" data-inline></div>
+        </section>
+      ))}
+    </div>
+    <div class="story__stage" aria-live="off">
+      {beats.map(({ m, d }: any, i) => (
+        <figure class:list={['plate', `plate--${m.t}`]} data-plate={i} style={m.bg ? `background:${m.bg}` : ''}>
+          {m.t === 'img' && <img src={m.src} alt={m.alt[0]} width={d.w} height={d.h} data-f={(m.f ?? [0, 0, 1, 1]).join()} loading="lazy" />}
+          {m.t === 'big' && <div class="big"><b data-pop>{m.n}</b><span><T t={m.cap} /></span></div>}
+          {m.t === 'race' && (
+            <ol class="race">
+              {m.rows.map((r: any) => (
+                <li><span class="race__k"><T t={r.k} /></span>
+                  <span class="race__track"><i style={`width:${(r.v / m.max) * 100}%`} data-grow></i><b>{r.label}<small> <T t={['วิ', 's']} /></small></b></span>
+                  <span class="race__n"><T t={r.note} /></span></li>
+              ))}
+            </ol>
+          )}
+          {m.t === 'bars' && (
+            <ol class="bars">
+              {m.rows.map((r: any) => (
+                <li class:list={[r.hi && `hi${r.hi}`]}><span>{r.k}</span><i style={`width:${(r.v / m.rows[0].v) * 74}%`} data-grow></i><b>{m.unit[0]}{r.v}{m.unit[1]}</b></li>
+              ))}
+            </ol>
+          )}
+          {m.t === 'dots' && (
+            <div class="dots">
+              {m.groups.map((g: any) => (
+                <div class="dots__g"><canvas data-dots={`${g.n},${g.lit}`} data-odd={m.odd ? '1' : undefined} role="img" aria-label={g.cap[0]}></canvas><p><T t={g.cap} /></p></div>
+              ))}
+            </div>
+          )}
+        </figure>
+      ))}
+      <button class="story__zoom" type="button" data-zoom hidden><T t={['ดูภาพเต็ม', 'See full image']} /></button>
+    </div>
+  </div>}
+
+  {next ? (
+    <a class="nextup" data-p={next.slug} href={solo ? `/work/${next.slug}` : `#p-${next.slug}`} data-next={solo ? undefined : next.slug}>
+      <span class="nextup__txt">
+        <span class="nextup__k"><T t={[`จบ ${s.name} แล้ว แผ่นต่อไปคือ`, `That was ${s.name}. Next record:`]} /></span>
+        <strong>{next.name}</strong>
+        <span class="nextup__h"><T t={next.what} /></span>
+        <span class="nextup__btn"><T t={[`เปิด ${next.name}`, `Open ${next.name}`]} /> <i aria-hidden="true">→</i></span>
+      </span>
+      <Jacket s={next} class="nextup__j" />
+    </a>
+  ) : (
+    <a class="nextup nextup--end" href="#honors">
+      <span class="nextup__txt"><span class="nextup__k"><T t={['ครบทุกแผ่นแล้ว', 'That was the last record']} /></span><strong><T t={['ไปดูรางวัลต่อ', 'On to the awards']} /></strong><span class="nextup__btn"><T t={['ไปที่รางวัล', 'See the awards']} /> <i aria-hidden="true">↓</i></span></span>
+    </a>
+  )}
+</article>

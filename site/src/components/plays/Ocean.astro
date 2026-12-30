@@ -1,0 +1,21 @@
+---
+import T from '../T.astro';
+---
+<section class="play sea" data-play="sea">
+  <canvas class="sea__cv" role="img" aria-label="ตำแหน่งเรือ 15,862 จุดจากชุดข้อมูล"></canvas>
+  <div class="sea__panel">
+    <h4><T t={['ลำไหนน่าสงสัย ลองตั้งเกณฑ์เอง', 'Which ships look wrong? Set your own rule']} /></h4>
+    <p><T t={['ทุกจุดคือสัญญาณจากเรือ 15,862 ครั้ง ในนั้นมีต้องสงสัย 1,432', 'Every dot is a ship signal, 15,862 of them. 1,432 are suspicious.']} /></p>
+    <label><T t={['เตือนเมื่อเรือช้ากว่า', 'Alert when slower than']} /> <b data-kn>20</b> <T t={['นอต', 'knots']} /><input type="range" min="0.5" max="20" step="0.5" value="20" data-speed /></label>
+    <div class="sea__score"><p><b data-hit>1,432</b><span><T t={['จับถูก (จุดแดง)', 'caught (red)']} /></span></p><p><b data-miss>14,430</b><span><T t={['เตือนผิดลำ (จุดขาว)', 'false alarms (white)']} /></span></p></div>
+    <p class="sea__tip" data-tip></p>
+  </div>
+</section>
+<section class="play split">
+  <figure><button type="button" data-zoomsrc="/media/v2/ocean-3.webp"><img src="/media/v2/ocean-3.webp" class="split__month" alt="จำนวนเรือต้องสงสัยรายเดือน" loading="lazy" /></button></figure>
+  <div><h4><T t={['บางเดือนไม่มีเลยสักลำ', 'Some months had none']} /></h4><p><T t={['เมษายนกับพฤศจิกายนเป็นศูนย์ ถ้าสุ่มแบ่งข้อมูลมั่วๆ โมเดลจะแอบเห็นอนาคต เลยต้องฝึกตามลำดับเวลา', 'April and November were zero. Split the data at random and the model peeks at the future, so training had to follow time.']} /></p></div>
+</section>
+<section class="play split split--dots">
+  <div><h4><T t={['ผลของโมเดล ตอนเจอช่วงเวลาที่ไม่เคยเห็น', 'The model, on months it had not seen']} /></h4><p><T t={['เรือต้องสงสัย 100 ลำ จับได้ 78 แต่เตือน 100 ครั้งถูกจริง 54 ยังเตือนเกินอยู่ สำหรับงานเฝ้าระวัง เตือนเกินยังดีกว่าปล่อยหลุด', 'It catches 78 of every 100 suspicious ships, but only 54 of 100 alerts are right. It still cries wolf. For this job, that beats missing one.']} /></p></div>
+  <div class="dots"><div class="dots__g"><canvas data-dots="100,78" data-lazy></canvas><p><T t={['จับได้ 78', '78 caught']} /></p></div><div class="dots__g"><canvas data-dots="100,54" data-lazy></canvas><p><T t={['เตือนถูก 54', '54 alerts right']} /></p></div></div>
+</section>

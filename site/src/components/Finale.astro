@@ -1,0 +1,35 @@
+---
+import T from './T.astro';
+const mail = 'pparadee.pimolekaksorn@gmail.com';
+const room = ['selfie', 'kl-2026', 'kbank-cheque', 'cmkl-stage', 'google-group', 'nectec-code', 'superai-mic', 'kbank-pitch', 'nectec-group'];
+---
+<section class="fin" id="contact">
+  <div class="fin__pin">
+    <div class="letter" id="letter">
+      <div class="letter__f letter__f--top"><div class="letter__in">
+        <h2><T t={['ถึงคนที่เลื่อนมาถึงตรงนี้', 'To whoever scrolled this far']} /></h2>
+      </div><div class="letter__out" aria-hidden="true"><i></i></div></div>
+      <div class="letter__f letter__f--mid"><div class="letter__in">
+        <p><T t={['ขอบคุณที่ดูมาจนจบ ถ้ามีข้อมูลกองอยู่หลายที่แล้วอยากให้มันคุยกันรู้เรื่อง หรือแค่อยากแลกเปลี่ยนเรื่องงาน Data เขียนมาได้เลย', 'Thank you for staying to the end. If you have data scattered in too many places, or just want to talk shop, write to me.']} /></p>
+        <p class="letter__mail"><a href={`mailto:${mail}`}>{mail}</a><button type="button" id="copyMail" data-mail={mail}><T t={['คัดลอก', 'Copy']} /></button></p>
+      </div></div>
+      <div class="letter__f letter__f--bot"><div class="letter__in">
+        <p class="letter__sign">Paradee Pimolekaksorn</p>
+        <p class="letter__ps"><T t={['เรียน Data Science and Business Analytics ปี 3 ที่ สจล. เกรดเฉลี่ย 3.93, TOEIC 735, มีใบรับรองจาก AWS Academy 2 ใบ และ Huawei Cloud HCCDA', 'Third-year Data Science and Business Analytics student at KMITL. GPA 3.93, TOEIC 735, two AWS Academy certificates and Huawei Cloud HCCDA.']} /></p>
+        <p class="letter__links"><a href="https://github.com/Paldee" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/paradee-pimolekaksorn-20268837b" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+      </div><div class="letter__out" aria-hidden="true"></div></div>
+      <button type="button" class="letter__open" id="letterOpen"><T t={['มีจดหมายถึงคุณ', 'A letter for you']} /><small><T t={['กดเพื่อคลี่อ่าน', 'Tap to unfold']} /></small></button>
+    </div>
+    <button type="button" class="offcord" id="offCord"><i></i><b></b><span><T t={['ปิดไฟก่อนกลับ', 'Lights off on your way out']} /></span></button>
+  </div>
+</section>
+
+<dialog class="dark" id="dark" aria-label="ห้องที่ปิดไฟแล้ว">
+  <div class="dark__room" id="darkRoom" aria-hidden="true">
+    {room.map((r) => <img data-src={`/media/v2/${r}.webp`} alt="" />)}
+  </div>
+  <div class="dark__txt">
+    <p><T t={['ไฟดับแล้ว ลองส่องไฟดูรอบห้อง', 'Lights are off. Take a look around with the torch.']} /></p>
+    <button type="button" id="lightsOn"><T t={['เปิดไฟ แล้วเริ่มใหม่', 'Lights on, start over']} /></button>
+  </div>
+</dialog>

@@ -1,0 +1,53 @@
+---
+import T from './T.astro';
+import Deed from './Deed.astro';
+import Fly from './Fly.astro';
+import Rounds from './Rounds.astro';
+const P: any[] = [
+  {
+    k: 'pribta', letters: ['พ', 'ริ', 'บ', 'ตา'], cut: 'cut-pribta', w: 619, h: 501,
+    alt: ['Paradee กับเพื่อนในทีม ThunderPermanent', 'Paradee with teammates from ThunderPermanent'],
+    win: ['ชนะเลิศ ถ้วยพระราชทาน', 'First place, Royal Trophy'], ev: 'BDI Young Innovator Hackathon 2026',
+    p: ['นักวิจัยหนึ่งคนอ่านผล NMR ได้ราว 60 ตัวอย่างต่อวัน ระบบของเราอ่าน 60 ตัวอย่างเท่ากันใน 0.1 วินาที เลยตั้งชื่อว่าพริบตา ไม่ต้องเทรนโมเดล ไม่ต้องใช้ GPU', 'One researcher reads about 60 NMR samples a day. Ours reads the same 60 in 0.1 seconds, so we named it Pribta: the blink of an eye. No training, no GPU.'],
+    q: ['ผู้สมัคร 1,803 คน จาก 361 สถาบัน เหลือ 16 ทีมในรอบสุดท้าย', '1,803 applicants from 361 institutions. 16 teams in the final.'],
+    links: [['สไลด์', 'https://canva.link/avx8aol13z0jos9'], ['ข่าวคณะ', 'https://www.instagram.com/itladkrabang/p/DdlbAAZmdjM/']],
+  },
+  {
+    k: 'luxurer', letters: ['รัก', 'ชัวร์', 'เร๊อะ', '?'], cut: 'cut-google', w: 958, h: 692,
+    alt: ['ทีม Luxurer สามคน', 'The three-person Luxurer team'],
+    win: ['ชนะเลิศ และ Youth Ambassador ของไทย', "First place, Thailand's Youth Ambassador"], ev: 'Google Thailand Anti-Scam Ideathon 2026',
+    p: ['คนคุยที่เพิ่งรู้จักเริ่มขอยืมเงิน ก็อปข้อความส่งเข้า LINE ให้ Luxurer อ่านได้เลย ได้คะแนนความเสี่ยงกลับมา 0–100 พร้อมลิงก์ไปแจ้งความ CIB ถ้ามันไม่ชอบมาพากล', 'Someone you just met online starts asking for money. Forward the chat to Luxurer on LINE and get a risk score from 0 to 100, plus a link to report it to the police.'],
+    q: ['เพราะรักจริงต้องไม่หวังชิงตังค์', 'Real love is not after your wallet.'],
+    links: [['สไลด์', 'https://canva.link/bsbcztobittll4j'], ['ข่าวคณะ', 'https://www.it.kmitl.ac.th/en/posts/rangualchnaloes-google-securing-digital-trust-2026']],  },
+  {
+    k: 'doctor', letters: ['AI', 'สอบ', 'หมอ'], cut: 'cut-cmkl', w: 820, h: 554,
+    alt: ['ทีมที่ได้รองชนะเลิศอันดับ 1', 'The first runner-up team'],
+    win: ['รองชนะเลิศอันดับ 1', 'First runner-up'], ev: 'Agentic AI for Healthcare Hackathon 2025, CMKL',
+    p: ['ให้ AI ทำข้อสอบแพทย์ภาษาไทยโดยมีเวลาจำกัด ถูกเกิน 85% ใช้เวลาเฉลี่ยไม่ถึง 15 วินาที', 'We had an AI sit Thai medical exams against the clock. It scored over 85%, in under 15 seconds on average.'],
+    q: ['ทีม 5 คน จาก 3 มหาวิทยาลัย', 'Five people, three universities.'],
+    links: [['ข่าวคณะ', 'https://www.it.kmitl.ac.th/en/posts/naksueksakhnathekhnoloisarsonthes-schl-khuaarangualrongchnaloesondab-1-chakkankhaengkhan-agentic-ai-for-healthcare-hackathon-2025']],  },
+];
+---
+<section class="honors" id="honors">
+  {P.map((x) => (<>
+    <article class="poster" data-poster={x.k}>
+      <div class="poster__in">
+        <div class="poster__art">
+          <h2 class="poster__word" aria-label={x.letters.join('')}>{x.letters.map((l: string) => <span aria-hidden="true">{l}</span>)}</h2>
+          <img class="poster__cut" src={`/media/v2/${x.cut}.webp`} width={x.w} height={x.h} alt={x.alt[0]} loading="lazy" />
+        </div>
+        <div class="poster__copy">
+          <p class="poster__win"><T t={x.win} /></p>
+          <p class="poster__ev">{x.ev}</p>
+          <p class="poster__p"><T t={x.p} /></p>
+          <p class="poster__q"><T t={x.q} /></p>
+          <p class="poster__links">{x.links.map(([l, u]: string[]) => <a href={u} target="_blank" rel="noopener"><T t={[l, l === 'สไลด์' ? 'Slides' : 'KMITL news']} /> ↗</a>)}</p>
+        </div>
+      </div>
+    </article>
+    <Deed k={x.k} />
+    {x.k === 'luxurer' && <Fly />}
+  </>))}
+
+  <Rounds />
+</section>

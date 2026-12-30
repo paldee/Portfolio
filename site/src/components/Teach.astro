@@ -1,0 +1,48 @@
+---
+import T from './T.astro';
+const certs = [
+  ['cert-cmkl', 905, ['รองชนะเลิศอันดับ 1, CMKL', 'First runner-up, CMKL']],
+  ['cert-kbank', 905, ['รางวัลชมเชย, KBank AFTERKLASS', 'Honorable mention, KBank AFTERKLASS']],
+  ['cert-superai', 905, ['AI Innovator, Super AI Engineer 5', 'AI Innovator, Super AI Engineer 5']],
+  ['cert-huawei', 833, ['HCCDA Tech Essentials, Huawei Cloud', 'HCCDA Tech Essentials, Huawei Cloud']],
+] as any[];
+---
+<section class="teach" id="people">
+  <div class="teach__pic">
+    <img class="teach__bg" src="/media/v2/selfie.webp" width="1280" height="961" alt="Paradee ถ่ายเซลฟี่กับน้องค่าย DATA&AI ของ IT CAMP" loading="lazy" />
+    <b class="teach__n" aria-hidden="true">38</b>
+    <img class="teach__cut" src="/media/v2/cut-selfie.webp" width="1280" height="961" alt="" loading="lazy" />
+  </div>
+  <div class="teach__say">
+    <h2 data-fill><T t={['น้อง 38 คน ค่าย\u2060เดียว เริ่มจาก Python บรรทัดแรก ไปจบที่ทำโปรเจกต์ข้อมูลได้เอง', '38 campers. We started at their first line of Python and ended with a data project of their own.']} /></h2>
+    <p><T t={['เราเป็น TA ค่าย DATA&AI ของ IT CAMP KMITL สอน NumPy, Pandas และวิธีคิดงานข้อมูลตั้งแต่ต้นจนจบ ในนั้นมี 5 คนที่ดูแลแบบตัวต่อตัว', 'I was a TA at the IT CAMP KMITL Data & AI camp, teaching NumPy, Pandas and how a data project runs from start to finish. I mentored five of them one-on-one.']} /></p>
+  </div>
+</section>
+
+<section class="gig">
+  <div class="gig__row gig__row--db">
+    <figure class="gig__dots"><img src="/media/v2/ta-dots.webp" width="1200" height="764" alt="Paradee นั่งช่วยน้องค่ายหน้าคอมพิวเตอร์" loading="lazy" /><figcaption><T t={['นั่งข้างๆ จนรันผ่าน', 'Side by side until it runs']} /></figcaption></figure>
+    <div class="gig__say">
+      <h3><T t={['เทอมนี้ไปอยู่ห้อง Database', 'This term, the database lab']} /></h3>
+      <p><T t={['TA วิชา Database Systems ที่ KMITL เทอม 1/2026 ช่วยเรื่อง SQL, NoSQL และการออกแบบฐานข้อมูล', 'TA for Database Systems at KMITL, semester 1/2026. I help with SQL, NoSQL and database design.']} /></p>
+      <pre class="sql" id="sql" aria-hidden="true"><code data-sql="SELECT ta FROM lab&#10;WHERE stuck = TRUE;">SELECT ta FROM lab
+WHERE stuck = TRUE;</code><b>→ Paradee</b></pre>
+    </div>
+  </div>
+  <div class="gig__row gig__row--mc" id="mc">
+    <div class="gig__say">
+      <h3><T t={['บางวันวางคีย์บอร์ด แล้วไปจับไมค์', 'Some days I trade the keyboard for a mic']} /></h3>
+      <ul class="gig__list" aria-label="งานที่เป็นพิธีกร"><li>TO BE IT KMITL</li><li>IT Open House KMITL</li><li>UNITE 7</li></ul>
+      <figure class="gig__hall"><button type="button" class="mc__stage" data-zoomsrc="/media/v2/mc-hall.webp" aria-label="ดูรูปเวที UNITE 7 เต็มจอ"><img src="/media/v2/mc-hall.webp" width="1600" height="1066" alt="พิธีกรสองคนหน้าเวที UNITE 7 มีคนดูเต็มห้อง" loading="lazy" /><i class="mc__dark" aria-hidden="true"></i></button><figcaption><T t={['บนเวที UNITE 7', 'On stage at UNITE 7']} /></figcaption></figure>
+    </div>
+    <button type="button" class="gig__solo" data-zoomsrc="/media/v2/mc-solo.webp" aria-label="ดูรูปถือไมค์เต็มจอ"><img src="/media/v2/mc-solo.webp" width="1000" height="985" alt="Paradee ถือไมค์กับสคริปต์" loading="lazy" /></button>
+  </div>
+</section>
+<section class="certs" id="certs" aria-label="เกียรติบัตร">
+  <div class="certs__in">
+    <h2><T t={['เกียรติบัตร', 'Certificates']} /></h2>
+    <div class="certs__row" id="certRow">{certs.map(([s, h, c]) => <figure><button type="button" data-zoomsrc={`/media/v2/${s}.webp`} aria-label={c[0]}><img src={`/media/v2/${s}.webp`} width="1280" height={h} alt={c[0]} loading="lazy" /></button><figcaption><T t={c} /></figcaption></figure>)}</div>
+    <p class="certs__cap" id="certCap" aria-hidden="true">{certs.map(([, , c], i) => <span hidden={i > 0}><T t={c} /></span>)}</p>
+    <p class="certs__also"><span>AWS Academy Graduate <b>Cloud Foundations</b> <b>Cloud Architecting</b></span><span>TOEIC <b>735</b></span></p>
+  </div>
+</section>

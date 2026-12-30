@@ -1,0 +1,18 @@
+---
+import T from '../T.astro';
+const files = [['Harvest.csv', '5.2 MB'], ['Sales.csv', '3.9 MB'], ['Shipment.csv', '4.3 MB']];
+const nodes = [['S3', ['พักไฟล์', 'holds the file']], ['EventBridge', ['เห็นว่าไฟล์มา', 'notices it']], ['Step Functions', ['สั่งงานตามลำดับ', 'runs the steps']], ['Lambda', ['แปลงข้อมูล', 'transforms it']], ['Redshift', ['เก็บเข้าคลัง', 'stores it']]] as any[];
+---
+<section class="play agri" data-play="agri">
+  <div class="play__say"><h4><T t={['ลองเป็นคนส่งข้อมูลดู', 'Try being the one who sends the data']} /></h4>
+    <p><T t={['ลากไฟล์ไปหย่อนที่ S3 หรือกดที่ไฟล์ก็ได้ ครบ 3 ไฟล์แล้วจะเห็นปลายทาง', 'Drag a file onto S3, or just click it. Send all three to see where it ends up.']} /></p></div>
+  <div class="agri__stage">
+    <div class="agri__files">{files.map(([n, s]) => <button type="button" class="csv" data-file><b>{n}</b><small>{s}</small></button>)}</div>
+    <ol class="agri__line">{nodes.map(([n, d], i) => <li data-node={i}><i></i><b>{n}</b><span><T t={d} /></span></li>)}</ol>
+    <canvas class="agri__cv" aria-hidden="true"></canvas>
+  </div>
+  <div class="agri__end" data-end>
+    <p><b data-rows>0</b> <T t={['แถวอยู่ในคลังเดียวกันแล้ว ไม่มีใครต้องกดรัน', 'rows in one warehouse, and nobody pressed run']} /></p>
+    <button type="button" class="btn" data-again><T t={['ส่งใหม่อีกรอบ', 'Send again']} /></button>
+  </div>
+</section>

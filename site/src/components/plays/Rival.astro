@@ -1,0 +1,17 @@
+---
+import T from '../T.astro';
+const rows = [['Sintec', 117], ['Ductal', 97], ['Aquatail', 90], ['Ondex', 87]] as any[];
+const tabs = [['pbi-overview', ['ภาพรวม', 'Overview'], ['ตลาดรวม $695M ตัวเลขใหญ่อยู่บนสุด กดเลือกปีหรือกลุ่มด้านซ้าย กราฟทั้งหน้าเปลี่ยนตาม', 'A $695M market. Pick a year or segment on the left and the page follows.']], ['pbi-bubble', ['8 ปี', '8 years'], ['กดเล่นแล้วฟองวิ่งทีละปี ถึงปี 2021 กลุ่ม Urban ไปอยู่ขวาสุด รวมเกิน 80% ของตลาด', 'Press play and the bubbles move year by year. By 2021 Urban is far right, over 80% of the market.']], ['pbi-map', ['ประเทศ', 'Countries'], ['สหรัฐฯ กับญี่ปุ่นนำห่างอีก 4 ประเทศ', 'The US and Japan lead the other four by a distance.']], ['pbi-matrix', ['คู่แข่ง', 'Rivals'], ['ไล่ดูทีละเจ้า ทีละประเทศ ว่าใครโตใครหด', 'Company by company, country by country: who grew and who shrank.']], ['pbi-story', ['ข้อสรุป', 'So what'], ['ทั้งหมดพาไปที่คำถามเดียว จะเจาะ Urban / Convenience ยังไงให้ไล่ Artisans ทัน', 'It all leads to one question: how do we win Urban / Convenience and catch Artisans?']]] as any[];
+---
+<section class="play rival" data-play="rival">
+  <div class="play__say"><h4><T t={['เราอยู่ที่ 2 แล้วที่ 1 นำไปแค่ไหน', 'We are second. How far ahead is first?']} /></h4><p><T t={['ลากแท่งของ Artisans ไปตรงที่คิด แล้วกดเฉลย', 'Drag the Artisans bar to your guess, then reveal.']} /></p></div>
+  <div class="rival__c">
+    <div class="rb rb--g"><span>Artisans</span><div class="rb__t"><i data-guess></i><i data-real></i><input type="range" min="50" max="300" value="130" aria-label="ทายรายได้ Artisans" /></div><b data-gv>$130M?</b></div>
+    {rows.map(([n, v]) => <div class:list={['rb', n === 'Sintec' && 'rb--us']}><span>{n}</span><div class="rb__t"><i style={`width:${v / 3}%`}></i></div><b>${v}M</b></div>)}
+  </div>
+  <div class="rival__r"><button type="button" class="btn" data-reveal><T t={['เฉลย', 'Reveal']} /></button><p data-verdict aria-live="polite"></p></div>
+</section>
+<section class="play tabs" data-play="tabs">
+  <div class="tabs__b" role="group">{tabs.map(([, n], i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}><T t={n} /></button>)}</div>
+  <div class="tabs__v">{tabs.map(([s, n, d], i) => <figure class:list={[i === 0 && 'is-on']}><button type="button" data-zoomsrc={`/media/v2/${s}.webp`} aria-label={n[0]}><img src={`/media/v2/${s}.webp`} alt={n[0]} loading="lazy" /></button><figcaption><T t={d} /></figcaption></figure>)}</div>
+</section>

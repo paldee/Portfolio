@@ -1,0 +1,55 @@
+:root {
+  /* Core palette from AGENTS.md */
+  --ink-void: #0d0c0b;
+  --paper-warm: #ece6dc;
+  --paper-soft: #f5f1e9;
+  --emerald-deep: #0e1f1c;
+  --crimson-stage: #8f241d;
+  --ink-primary: #131c1a;
+  --ink-muted: #58524a;
+  --ivory-light: #f3ece1;
+  --ivory-muted: rgba(243, 236, 225, 0.72);
+  --walnut-dark: #171412;
+
+  /* Hero DATA & restrained editorial accents */
+  --ochre-data: #c8922a;
+  --crimson-data: #a12921;
+  --slate-data: #22394c;
+
+  /* Hairlines */
+  --rule-light: rgba(19, 28, 26, 0.14);
+  --rule-light-strong: rgba(19, 28, 26, 0.28);
+  --rule-dark: rgba(243, 236, 225, 0.16);
+  --rule-dark-strong: rgba(243, 236, 225, 0.34);
+
+  /* Typography Set 1 */
+  --font-serif-en: 'Newsreader', 'Taviraj', Georgia, serif;
+  --font-serif-th: 'Taviraj', 'Newsreader', serif;
+  --font-sans: 'IBM Plex Sans Thai Looped', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-data-art: 'Syne', sans-serif; /* ONLY for Hero 4 sculptural DATA letters */
+
+  /* Fluid sizing (Utopia-inspired, WCAG 1.4.4 friendly) */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.84rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.96rem);
+  --text-base: clamp(0.98rem, 0.95rem + 0.2vw, 1.08rem);
+  --text-lg: clamp(1.18rem, 1.08rem + 0.45vw, 1.45rem);
+  --text-xl: clamp(1.55rem, 1.3rem + 1.1vw, 2.25rem);
+  --text-2xl: clamp(2.1rem, 1.65rem + 2vw, 3.5rem);
+  --text-3xl: clamp(2.6rem, 1.9rem + 3.2vw, 4.9rem);
+
+  /* Layout rhythm */
+  --container-max: 1400px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --section-pad: clamp(4.75rem, 9.5vw, 8.5rem);
+}
+
+/* สีประจำแต่ละงาน: bg พื้น / ink ตัวหนังสือ / hi สีเน้น / jk สีซองแผ่น */
+[data-p='agrichain']{--bg:#16342b;--ink:#f3ece1;--hi:#e0ad4b;--jk:#1f4a3c;--jki:#f3ece1}
+[data-p='agentic-bi']{--bg:#8a221b;--ink:#f8ece0;--hi:#f3c58f;--jk:#b03228;--jki:#fbeee0}
+[data-p='shabu-pos']{--bg:#d79a35;--ink:#1c130b;--hi:#6e1f14;--jk:#e2a63d;--jki:#1c130b}
+[data-p='blue-sentinel']{--bg:#1b3246;--ink:#eef0ea;--hi:#93c7cc;--jk:#2a4a63;--jki:#eef0ea}
+[data-p='ocr-course']{--bg:#ece6dc;--ink:#1b1613;--hi:#b2461a;--jk:#f0e9dc;--jki:#b2461a}
+[data-p='competitor-sales']{--bg:#171c3a;--ink:#f0ece4;--hi:#f0806f;--jk:#2b3468;--jki:#f0ece4}
+[data-p='game-sales']{--bg:#472538;--ink:#f6ebe4;--hi:#eeae72;--jk:#6a3650;--jki:#f6ebe4}
+:root{--font-poster:'Chonburi','Taviraj',serif;--green-room:#0b1c18;--vinyl:#14110f;--photo:#fbf8f1;--desk:#3a2419;--night:#080706}

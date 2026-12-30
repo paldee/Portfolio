@@ -1,0 +1,24 @@
+---
+import T from '../T.astro';
+const menu = [[['เนื้อวัวริบอาย', 'Ribeye'], 60], [['เนื้อวัวสันคอ', 'Chuck'], 50], [['หมูสามชั้น', 'Pork belly'], 40], [['กุ้งเด้ง', 'Shrimp'], 45], [['เห็ดเข็มทอง', 'Enoki'], 15], [['วุ้นเส้น', 'Glass noodles'], 15], [['ไข่ไก่สด', 'Egg'], 5], [['น้ำอัดลม', 'Soda'], 10]] as any[];
+const shots = [['shabu-menu', 'เมนูบนแท็บเล็ตประจำโต๊ะ', 'The menu on the table tablet'], ['shabu-custom', 'เลือกน้ำซุป เผ็ดไทยบวก 15 บาท', 'Pick a broth. Spicy Thai adds 15 baht'], ['shabu-kitchen', 'คิวในครัว', 'The kitchen queue'], ['shabu-service-tables', 'ผังโต๊ะ 16 โต๊ะ', 'All 16 tables'], ['shabu-cashier-bill', 'บิลโต๊ะ 8', 'The bill for table 8'], ['shabu-erd', 'ข้างหลังคือฐานข้อมูล 10 ตาราง ส่วนนี้เราออกแบบ', 'Ten tables behind it all. This part was mine']];
+---
+<section class="play shabu" data-play="shabu">
+  <div class="play__say"><h4><T t={['คุณนั่งโต๊ะ 8 หิวแล้ว', 'You are at table 8, and hungry']} /></h4>
+    <p><T t={['สั่งจากจอซ้าย แล้วดูว่าอีก 3 จอรู้เรื่องพร้อมกันยังไง ราคามาจากฐานข้อมูลจริงของโปรเจกต์', 'Order on the left and watch the other three screens keep up. Prices are from the project database.']} /></p></div>
+  <div class="pos">
+    <div class="scr scr--menu"><h5><T t={['แท็บเล็ตโต๊ะ 8', 'Table 8 tablet']} /></h5>
+      <div class="pos__menu">{menu.map(([n, p]) => <button type="button" data-item data-th={n[0]} data-en={n[1]} data-price={p}><span><T t={n} /></span><b>{p}</b><em hidden></em></button>)}</div>
+      <button type="button" class="btn" data-send disabled><T t={['ส่งเข้าครัว', 'Send to kitchen']} /></button></div>
+    <div class="scr scr--kitchen"><h5><T t={['ครัว', 'Kitchen']} /></h5><div class="ticket" data-ticket><p class="mut"><T t={['ยังไม่มีออเดอร์', 'No orders yet']} /></p></div>
+      <button type="button" class="btn" data-serve disabled><T t={['ทำเสร็จ ยกไปเสิร์ฟ', 'Done, serve it']} /></button></div>
+    <div class="scr scr--floor"><h5><T t={['หน้าร้าน', 'Floor']} /></h5><div class="floor">{Array.from({ length: 16 }, (_, i) => <i data-t={i + 1} class:list={[i === 7 && 'me']}>T{i + 1}</i>)}</div><p class="mut" data-floor><T t={['T8 มีคนนั่ง', 'T8 is seated']} /></p></div>
+    <div class="scr scr--cash"><h5><T t={['แคชเชียร์', 'Cashier']} /></h5>
+      <dl><dt><T t={['ค่าอาหาร', 'Food']} /></dt><dd data-sub>0.00</dd><dt><T t={['ค่าบริการ 10%', 'Service 10%']} /></dt><dd data-svc>0.00</dd><dt>VAT 7%</dt><dd data-vat>0.00</dd><dt class="sum"><T t={['รวม', 'Total']} /></dt><dd class="sum" data-total>0.00</dd></dl>
+      <button type="button" class="btn" data-pay disabled><T t={['จ่ายเงิน', 'Pay']} /></button></div>
+  </div>
+</section>
+<section class="strip" aria-label="หน้าจอจริง">
+  <h4><T t={['หน้าจอจริงของระบบ', 'The real screens']} /> <small><T t={['เลื่อนซ้ายขวา กดเพื่อขยาย', 'scroll sideways, press to enlarge']} /></small></h4>
+  <div class="strip__row" tabindex="0">{shots.map(([s, th, en]) => <figure><button type="button" data-zoomsrc={`/media/v2/${s}.webp`} aria-label={th}><img src={`/media/v2/${s}.webp`} alt={th} loading="lazy" /></button><figcaption><T t={[th, en]} /></figcaption></figure>)}</div>
+</section>

@@ -1,0 +1,34 @@
+---
+import T from '../T.astro';
+const v1 = [['อ่านคำถาม เขียน SQL', 'Read question, write SQL'], ['ส่งต่อให้อีกตัวรัน SQL', 'Hand over to run SQL'], ['ส่งต่อให้อีกตัวจัดตาราง', 'Hand over to format table'], ['ส่งต่อให้อีกตัววาดกราฟ อธิบาย', 'Hand over for chart and text']] as any;
+const v2 = [['คัดเฉพาะตารางที่เกี่ยว', 'Pick only relevant tables'], ['AI เขียน SQL', 'AI writes the SQL'], ['Python รันเอง', 'Python runs it'], ['ข้อมูลง่าย วาดกราฟเลย', 'Simple data, chart it now']] as any;
+const cuts = [
+  [['เวอร์ชันแรก', 'Baseline'], 32.4, '32.4', ['เอเจนต์ 4 ตัวต่อแถวกัน เรียก LLM 4–5 รอบต่อคำถาม ตอบถูก 2 จาก 10', 'Four agents in a queue, 4–5 LLM calls per question. 2 of 10 right.']],
+  [['ตัดตัวจัดรูปแบบ', 'Drop the formatter'], 28, '28.0', ['เร็วขึ้นหน่อย แต่ยังถูกแค่ 2 จาก 10 แปลว่าปัญหาไม่ได้อยู่ตรงนี้', 'A bit faster, still 2 of 10. So this was not the problem.']],
+  [['เขียน prompt ใหม่', 'Rewrite the prompt'], 26, '25–27', ['เวลาแทบเท่าเดิม แต่ถูก 10 จาก 10', 'Barely faster. But now 10 of 10 right.']],
+  [['ให้ Python คุมแทน', 'Python takes over'], 17.8, '17.8', ['งานรัน SQL ไม่ต้องใช้ AI เลยเลิกโดน error 429 ด้วย', 'Running SQL needs no AI. The 429 errors stopped too.']],
+  [['ทางลัด + คัดตาราง', 'Fast track + schema filter'], 14, '14', ['ข้อมูลง่ายให้ Python วาดกราฟทันที จำนวนรอบที่เรียก LLM ลดลงได้ถึง 75%', 'Simple results get an instant Python chart. Up to 75% fewer LLM calls.']],
+] as any[];
+---
+<section class="play bi" data-play="bi">
+  <div class="play__say"><h4><T t={['ให้สองเวอร์ชันแข่งกัน', 'Race the two versions']} /></h4>
+    <p class="bi__q"><T t={['“ขอยอดขายจริงเทียบเป้า แยกตามประเภทจักรยาน”', '“Compare actual sales with quota for each product category”']} /></p>
+    <button type="button" class="btn" data-go><T t={['ถามพร้อมกันเลย', 'Ask them both']} /></button></div>
+  <div class="bi__lanes">
+    {[[['เวอร์ชันแรก', 'Version one'], v1, 32.4], [['เวอร์ชันสุดท้าย', 'Final version'], v2, 14]].map(([n, st, s]: any) => (
+      <div class="lane" data-lane={s}><header><T t={n} /><output><b>0.0</b> <T t={['วิ', 's']} /></output></header><div class="lane__track"><i></i></div><ol>{st.map((x: any) => <li><T t={x} /></li>)}</ol></div>
+    ))}
+  </div>
+  <p class="play__note"><T t={['เวลาจริงจากการวัด เล่นเร็ว 4 เท่าจะได้ไม่ต้องรอ 32 วิ ความยาวแต่ละขั้นเป็นภาพประกอบ', 'Measured times, played at 4× so you do not sit through 32 seconds. Step lengths are illustrative.']} /></p>
+  <figure class="bi__ui" data-ui><img src="/media/v2/bi-ui.webp" alt="หน้าจอ Agentic BI ที่ตอบเป็นตาราง กราฟ และ SQL" loading="lazy" /><figcaption><T t={['นี่คือสิ่งที่ได้กลับมา: สรุป ตาราง กราฟ และ SQL ให้ตรวจ', 'What comes back: a summary, a table, a chart, and the SQL to check.']} /></figcaption></figure>
+</section>
+<section class="play cuts" data-play="cuts">
+  <div class="play__say"><h4><T t={['18 วินาทีหายไปไหน', 'Where did 18 seconds go?']} /></h4><p><T t={['กดทีละขั้นดูว่าตัดอะไรออก แล้วได้อะไรกลับมา', 'Step through what we took out and what it bought.']} /></p></div>
+  <div class="cuts__now"><b data-sec>32.4</b><span><T t={['วินาที', 'seconds']} /></span></div>
+  <div class="cuts__steps" role="group">{cuts.map(([n, v, l, d], i) => <button type="button" data-v={v} data-l={l} aria-pressed={i === 0 ? 'true' : 'false'} style={`--h:${(v / 32.4) * 100}%`}><i></i><span><T t={n} /></span></button>)}</div>
+  <div class="cuts__txt">{cuts.map(([, , , d], i) => <p hidden={i !== 0}><T t={d} /></p>)}</div>
+</section>
+<section class="play ab" data-play="ab">
+  <div class="play__say"><h4><T t={['ผังเก่ากับผังใหม่', 'Old diagram, new diagram']} /></h4><p><T t={['ลากเส้นตรงกลาง ขยายฝั่งที่อยากอ่าน', 'Drag the line to enlarge either side.']} /></p></div>
+  <div class="ab__box"><div class="ab__a"><img src="/media/v2/bi-baseline.webp" alt="ผังเวอร์ชันแรก" loading="lazy" /></div><div class="ab__b"><img src="/media/v2/bi-final.webp" alt="ผังเวอร์ชันสุดท้าย" loading="lazy" /></div><i class="ab__bar"></i><input type="range" min="15" max="85" value="38" aria-label="เทียบผังเก่ากับใหม่" /></div>
+</section>

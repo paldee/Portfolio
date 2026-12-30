@@ -1,0 +1,26 @@
+---
+// ซองแผ่น: ตัวเลขจริงของงาน + ภาพจริงของงาน พิมพ์สีเดียวแบบปกแจ๊สยุคเก่า
+import type { Story } from '../data/stories';
+interface Props { s: Story; class?: string }
+const { s, class: c } = Astro.props;
+---
+<span class:list={['jacket', c]} data-p={s.slug}>
+  <span class="jacket__disc" aria-hidden="true"><i></i></span>
+  <span class="jacket__face">
+    <span class="jacket__img" style={`background-image:url(${s.jacket.img});background-position:${s.jacket.pos ?? '50% 50%'}`}></span>
+    <b class="jacket__n" style={`font-size:${Math.min(23, 122 / Math.max(...s.name.split(/[ -]/).map((w) => w.length)))}cqw`}>{s.name.split(/ |(?<=-)/).map((w) => <span>{w}</span>)}</b>
+  </span>
+</span>
+
+<style is:global>
+  .jacket{position:relative;display:block;aspect-ratio:1;container-type:inline-size}
+  .jacket__disc{position:absolute;inset:3%;border-radius:50%;background:repeating-radial-gradient(circle,var(--vinyl) 0 1.1cqw,#26211d 1.1cqw 1.5cqw);transition:transform .7s cubic-bezier(.2,.9,.25,1)}
+  .jacket__disc i{position:absolute;inset:33%;border-radius:50%;background:var(--jk);border:1.2cqw solid var(--jki)}
+  .jacket__disc i::after{content:'';position:absolute;inset:44%;border-radius:50%;background:var(--vinyl)}
+  .jacket__disc::after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 0 8%,rgba(255,255,255,.13) 12%,transparent 17% 57%,rgba(255,255,255,.1) 62%,transparent 68%)}
+  .jacket__face{position:absolute;inset:0;background:var(--jk);color:var(--jki);overflow:hidden;box-shadow:0 1.4cqw 5cqw rgba(0,0,0,.38);text-align:left}
+  .jacket__img{position:absolute;inset:44% 0 0 0;background-size:180%;filter:grayscale(1) contrast(1.25);mix-blend-mode:multiply;opacity:.72}
+  [data-p='agentic-bi'] .jacket__img,[data-p='blue-sentinel'] .jacket__img{opacity:.75}
+  .jacket__n{position:absolute;left:5.5cqw;top:4cqw;right:3cqw;font:400 20cqw/1.12 var(--font-poster);letter-spacing:-.03em}
+  .jacket__n span{display:block}
+</style>

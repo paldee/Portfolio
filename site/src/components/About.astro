@@ -1,0 +1,30 @@
+---
+// แนะนำตัวก่อนจบ: ปกแผ่นแจ๊สพิมพ์สองสี + คีย์เปียโนที่กดแล้วมีเสียง รูปของแต่ละเรื่องโผล่จากหลังคีย์
+import T from './T.astro';
+const m = (s: string) => `/media/v2/${s}.webp`;
+const TH = ['มิ', 'ว', 'สิ', 'ค'], EN = ['M', 'u', 's', 'i', 'c'];
+const keys = [
+  ['agrichain-arch', ['Data Engineering', 'Data Engineering']],
+  ['google-stage', ['แข่ง Hackathon', 'Hackathons']],
+  ['selfie', ['สอนน้องค่าย', 'Camp TA']],
+  ['ta-dots', ['TA Database', 'Database TA']],
+  ['mc-hall', ['พิธีกร', 'Hosting']],
+  ['hb-room', ['โมเดลจิ๋ว', 'Miniatures']],
+  ['hb-dog', ['พับกระดาษ', 'Origami']],
+] as any[];---
+<section class="me" id="me">
+  <div class="me__stage">
+    <i class="me__sun" aria-hidden="true"></i>
+    <h2 class="me__name" aria-label="มิวสิค / Music"><span class="lang-th" aria-hidden="true">{TH.map((l) => <b>{l}</b>)}</span><span class="lang-en" aria-hidden="true">{EN.map((l) => <b>{l}</b>)}</span></h2>
+    <div class="me__who">
+      <p class="me__full">Paradee Pimolekaksorn</p>
+      <p><T t={['เรียน Data Science and Business Analytics ปี 3 ที่ สจล. ทำ Data Engineering เป็นหลัก ชอบจับข้อมูลที่อยู่กันคนละที่มาต่อกันจนใช้งานได้', 'Third-year Data Science and Business Analytics student at KMITL. Mostly data engineering: I like taking data that lives in different places and joining it up until it works.']} /></p>
+    </div>
+    <img class="me__print" src={m('me-print')} width="984" height="1714" alt="ภาพพิมพ์ลายจุดของ Paradee ถือไมค์" loading="lazy" />
+  </div>
+  <div class="keys" id="keys">
+    <div class="keys__pops" aria-hidden="true">{keys.map(([s], i) => <img src={m(s)} width="600" height="420" alt="" loading="lazy" style={`--i:${i}`} />)}</div>
+    <div class="keys__w" role="group" aria-label="คีย์เปียโน กดแล้วมีเสียง">{keys.map(([, l]) => <button type="button" class="key"><span><T t={l} /></span></button>)}</div>
+    <div class="keys__b" aria-hidden="true">{[1, 2, 4, 5, 6].map((n) => <i style={`--n:${n}`}></i>)}</div>
+  </div>
+</section>
